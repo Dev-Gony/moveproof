@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Claim check — {{ case.address }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <a class="crumb" href="{{ url_for('case_overview', case_id=case.id) }}">← {{ case.address }}</a>
+    <div class="case-title-row">
+      <div>
+        <h1>Claim check</h1>
+        <p class="sub">Enter the deductions the landlord proposes. Each one is matched to a ledger row and answered with a fixed verdict.</p>
+      </div>
+      <div class="case-actions">
+        <a class="btn ghost" href="{{ url_for('ledger', case_id=case.id) }}">← Ledger</a>
+        {% if case.letter %}<a class="btn primary" href="{{ url_for('letter_page', case_id=case.id) }}">Open dispute letter →</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    {% if not case.findings %}
+    <div class="empty">
+      <h2>Run the analysis first</h2>
+      <p>Claims are checked against the condition ledger, which does not exist yet for this case.</p>
+      <a class="btn primary" href="{{ url_for('case_overview', case_id=case.id) }}">Back to case</a>
+    </div>
+    {% else %}
+
+    <div class="claims-layout">
+      <div class="claims-forms">
+        <form class="card form-card" method="post" action="{{ url_for('claims_submit', case_id=case.id) }}">
+          <input type="hidden" name="action" value="add">
+          <h3>Add a proposed deduction</h3>
+          <label>Description
+            <input type="text" name="label" required placeholder="e.g. Bathroom vanity mirror replacement" maxlength="200">
+          </label>
+          <div class="form-row">
+            <label>Amount ({{ case.currency }})
+              <input type="text" name="amount" inputmode="decimal" required placeholder="300">
+            </label>
+            <label>Area hint (optional)
+              <input type="text" name="area_hint" placeholder="bathroom" maxlength="60">
+            </label>
+          </div>
+          <button class="btn primary small" type="submit">Add &amp; check</button>
+        </form>
+        <form class="card form-card" method="post" action="{{ url_for('claims_submit', case_id=case.id) }}">
+          <input type="hidden" name="action" value="bulk">
+          <h3>Paste the whole list</h3>
+          <label>One claim per line: <code>description | amount | area</code>
+            <textarea name="bulk" rows="4" placeholder="Wall repaint - living room moisture stain | 650 | living room"></textarea>
+          </label>
+          <button class="btn ghost small" type="submit">Add lines &amp; check</button>
+        </form>
+      </div>
+
+      <div class="totals-col">
+        {% if case.claim_results %}
+        {% set t = case.claim_results.totals %}
+        <div class="totals-grid">
+          <div class="total-card"><span>Proposed</span><strong>{{ t.claimed|money(case.currency) }}</strong></div>
+          <div class="total-card upheld"><span>Upheld</span><strong>{{ t.supported|money(case.currency) }}</strong></div>
+          <div class="total-card disputed"><span>Disputed</span><strong>{{ t.disputed|money(case.currency) }}</strong></div>
+          <div class="total-card review"><span>To itemize</span><strong>{{ t.review|money(case.currency) }}</strong></div>
+        </div>
+        <p class="muted small-note">
+          Disputed = pre-existing or ordinary wear and tear (recommended $0). To itemize = partially supported or inconclusive:
+          ask for an itemized invoice before paying anything.
+        </p>
+        <form method="post" action="{{ url_for('claims_submit', case_id=case.id) }}">
+          <input type="hidden" name="action" value="noop">
+          <input type="hidden" name="next" value="letter">
+          <button class="btn primary" type="submit">Build dispute letter →</button>
+        </form>
+        {% else %}
+        <div class="card muted-card">
+          <h3>No claims yet</h3>
+          <p>Add the deductions proposed by the landlord (or try the sample case, where five claims are pre-loaded) to see verdicts here.</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if case.claim_results %}
+    <h2 class="section-title" style="margin-top:2.4rem">Verdicts</h2>
+    <div class="claim-list">
+      {% for r in case.claim_results.results %}
+      <article class="claim-row {{ r.verdict }}">
+        <header class="claim-head">
+          <div class="claim-title">
+            <span class="claim-id">{{ r.claim_id }}</span>
+            <h3>{{ r.label }}</h3>
+          </div>
+          <div class="claim-amounts">
+            <span class="claim-amt">{{ r.amount|money(case.currency) }}</span>
+            <span class="verdict {{ r.verdict }}">{{ r.verdict_label }}</span>
+          </div>
+        </header>
+        <div class="claim-body">
+          <div class="claim-match">
+            {% if r.finding_id %}
+            <p><span class="mini-label">Matched row</span> {{ r.area }} — {{ r.item }} <span class="badge small {{ r.classification }}">{{ r.classification_label }}</span></p>
+            {% else %}
+            <p><span class="mini-label">Matched row</span> none of the ledger rows matches this charge.</p>
+            {% endif %}
+            <p class="claim-response">{{ r.response }}</p>
+            {% if r.evidence.move_in or r.evidence.move_out %}
+            <div class="claim-evidence">
+              {% if r.evidence.move_in %}
+              <figure>
+                <img src="{{ url_for('frame_file', case_id=case.id, filename=r.evidence.move_in.frame) }}" alt="Move-in frame at {{ r.evidence.move_in.ts_label }}">
+                <figcaption>Move-in {{ r.evidence.move_in.ts_label }} · {{ r.evidence.move_in.state.replace('_', ' ') }}</figcaption>
+              </figure>
+              {% endif %}
+              {% if r.evidence.move_out %}
+              <figure>
+                <img src="{{ url_for('frame_file', case_id=case.id, filename=r.evidence.move_out.frame) }}" alt="Move-out frame at {{ r.evidence.move_out.ts_label }}">
+                <figcaption>Move-out {{ r.evidence.move_out.ts_label }} · {{ r.evidence.move_out.state.replace('_', ' ') }}</figcaption>
+              </figure>
+              {% endif %}
+            </div>
+            {% endif %}
+          </div>
+          <div class="claim-rec">
+            <span class="mini-label">Recommended</span>
+            {% if r.recommended_amount is not none %}
+            <strong>{{ r.recommended_amount|money(case.currency) }}</strong>
+            <small>of {{ r.amount|money(case.currency) }} claimed</small>
+            {% else %}
+            <strong>—</strong><small>itemized invoice required</small>
+            {% endif %}
+            <form method="post" action="{{ url_for('claims_submit', case_id=case.id) }}" class="del-form" onsubmit="return confirm('Remove this claim?');">
+              <input type="hidden" name="action" value="delete">
+              <input type="hidden" name="claim_id" value="{{ r.claim_id }}">
+              <button class="link-btn" type="submit">remove</button>
+            </form>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="muted small-note">
+      Verdicts are computed deterministically from the matched ledger row: new damage → upheld; pre-existing or ordinary wear → disputed ($0);
+      new damage beyond a documented baseline → negotiate; no baseline or low confidence → review.
+    </p>
+    {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

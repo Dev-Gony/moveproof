@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Trace &amp; manifest — {{ case.address }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <a class="crumb" href="{{ url_for('case_overview', case_id=case.id) }}">← {{ case.address }}</a>
+    <div class="case-title-row">
+      <div>
+        <h1>Agent trace &amp; evidence manifest</h1>
+        <p class="sub">What ran, in what order, with which provider — and the hash of every artifact.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="trace-grid">
+      <div class="card">
+        <h3>Runtime</h3>
+        <dl class="meta stacked">
+          <div><dt>Effective mode</dt><dd><code>{{ runtime.mode }}</code></dd></div>
+          <div><dt>Nebius model</dt><dd><code>{{ runtime.model or '— (mock)' }}</code></dd></div>
+          <div><dt>Nebius endpoint</dt><dd class="mono">{{ runtime.nebius_base_url }}/chat/completions</dd></div>
+          <div><dt>Nebius key present</dt><dd>{{ 'yes' if runtime.nebius_key_present else 'no' }}</dd></div>
+          <div><dt>Tavily lookup</dt><dd>{{ 'enabled' if runtime.tavily_enabled else 'not configured (bundled KB only)' }}</dd></div>
+          <div><dt>Max frames / walkthrough</dt><dd>{{ runtime.max_frames }}</dd></div>
+          <div><dt>Confidence floor</dt><dd>{{ runtime.confidence_floor }}</dd></div>
+          <div><dt>Pipeline</dt><dd><code>{{ runtime.pipeline_version }}</code> · prompt <code>{{ runtime.prompt_version }}</code></dd></div>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h3>Evidence manifest</h3>
+        {% if case.manifest %}
+        <p class="muted">Generated {{ case.manifest.generated_at }} · mode <code>{{ case.manifest.mode }}</code>{% if case.manifest.model %} · model <code>{{ case.manifest.model }}</code>{% endif %}</p>
+        {% for f in case.manifest.files %}
+        <div class="manifest-file">
+          <strong>{{ f.phase.replace('_', '-') }}</strong> · {{ f.filename }} · {{ '{:,}'.format(f.bytes or 0) }} bytes{% if f.captured_date %} · captured {{ f.captured_date }}{% endif %}
+          <div class="mono sha">SHA-256 {{ f.sha256 }}</div>
+          <details>
+            <summary>{{ f.frames|length }} sampled frame{{ 's' if f.frames|length != 1 }}</summary>
+            <ul class="frame-hashes">
+              {% for fr in f.frames %}
+              <li><span class="mono">{{ fr.ts_label }}</span> <span class="mono sha">{{ fr.sha256[:32] }}…</span></li>
+              {% endfor %}
+            </ul>
+          </details>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="muted">No manifest yet — run the analysis.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2.2rem">Trace</h2>
+    {% if case.trace %}
+    <div class="table-wrap">
+      <table class="trace-table">
+        <thead><tr><th>When</th><th>Step</th><th>Detail</th><th>Extra</th></tr></thead>
+        <tbody>
+          {% for t in case.trace %}
+          <tr>
+            <td class="mono nowrap">{{ t.at[11:19] }}</td>
+            <td><span class="trace-step {{ t.step }}">{{ t.step }}</span></td>
+            <td>{{ t.detail }}</td>
+            <td class="mono small">
+              {% if t.provider %}provider={{ t.provider }} {% endif %}
+              {% if t.model %}model={{ t.model }} {% endif %}
+              {% if t.duration_ms is defined %}ms={{ t.duration_ms }} {% endif %}
+              {% if t.usage is defined and t.usage %}tokens in={{ t.usage.prompt_tokens|default('?') }} out={{ t.usage.completion_tokens|default('?') }} {% endif %}
+              {% if t.frames is defined %}frames={{ t.frames }}{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="muted">No trace entries yet.</p>
+    {% endif %}
+
+    {% if case.rules %}
+    <h2 class="section-title" style="margin-top:2.2rem">Deposit-return reference</h2>
+    <div class="card rules-card">
+      <p class="muted">Jurisdiction <strong>{{ case.rules.name }}</strong> · source <code>{{ case.rules.provider }}</code></p>
+      <p>{{ case.rules.summary }}</p>
+      {% if case.rules.source_title %}
+      <p class="small-note">Reference: <a href="{{ case.rules.source_url }}" rel="noopener" target="_blank">{{ case.rules.source_title }}</a></p>
+      {% endif %}
+      {% if case.rules.live_results %}
+      <div class="live-results">
+        <p class="mini-label">Live Tavily results</p>
+        <ul>
+          {% for r in case.rules.live_results %}
+          <li><a href="{{ r.url }}" rel="noopener" target="_blank">{{ r.title }}</a><br><span class="muted small">{{ r.content[:220] }}…</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      <p class="muted small-note">{{ case.rules.note }}</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

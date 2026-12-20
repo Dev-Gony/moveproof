@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block title %}MoveProof — your move-in video is your best defense{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Nebius AI Builder Hackathon · NVIDIA Nemotron 3.5 Super VL on Nebius Token Factory</p>
+      <h1>Your move-in video is your best defense against an unfair deposit deduction.</h1>
+      <p class="lede">
+        MoveProof compares the walkthrough you recorded at move-in with the one at move-out, builds a
+        timestamped condition ledger with a vision-language model, and turns it into a line-by-line verdict
+        on the landlord's deductions — plus a dispute letter you can send today.
+      </p>
+      <div class="cta-row">
+        <form method="post" action="{{ url_for('demo') }}">
+          <button class="btn primary" type="submit">Open the sample case →</button>
+        </form>
+        <a class="btn ghost" href="#new-case">Start a case with your own recordings</a>
+      </div>
+      <ul class="hero-points">
+        <li><strong>Vision ledger</strong> — frames sampled from each walkthrough become room-by-room observations</li>
+        <li><strong>Deterministic diff</strong> — pre-existing, ordinary wear, or new damage: fixed rules, no guesswork</li>
+        <li><strong>Evidence manifest</strong> — every recording and sampled frame is hashed (SHA-256)</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <div class="evidence-card" aria-label="Example evidence comparison">
+        <div class="evidence-grid">
+          <div class="ev-col">
+            <span class="ev-tag move-in">MOVE-IN · 00:09</span>
+            <img src="{{ url_for('static', filename='preview/movein_wall.jpg') }}" alt="Move-in frame: west wall with damp patch">
+            <p class="ev-cap">defect · "Dark damp patch with bubbling paint at the lower west wall."</p>
+          </div>
+          <div class="ev-col">
+            <span class="ev-tag move-out">MOVE-OUT · 00:09</span>
+            <img src="{{ url_for('static', filename='preview/moveout_wall.jpg') }}" alt="Move-out frame: the same wall, same damp patch">
+            <p class="ev-cap">defect · "Same damp patch; no change in size."</p>
+          </div>
+        </div>
+        <div class="verdict-row">
+          <span class="badge pre_existing">PRE-EXISTING</span>
+          <span class="verdict-note">"Wall repaint — $650" → <strong>disputed</strong> · $0</span>
+        </div>
+        <span class="synthetic-note">Synthetic demo footage</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>From two phone videos to a defensible answer in four steps</h2>
+    <div class="steps-grid">
+      <article class="step-card">
+        <span class="step-num">1</span>
+        <h3>Evidence you already have</h3>
+        <p>Record a short walkthrough when you move in and again when you move out — or upload a photo set.
+           MoveProof samples evenly spaced frames at exact timestamps and hashes each one.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-num">2</span>
+        <h3>Vision condition ledger</h3>
+        <p><strong>NVIDIA Nemotron 3.5 Super VL</strong> on <strong>Nebius Token Factory</strong> reads each
+           walkthrough in one direct runtime call and returns structured JSON: area, item, state, severity,
+           evidence timestamp, confidence.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-num">3</span>
+        <h3>Deterministic evidence diff</h3>
+        <p>Fixed, published rules pair every item across the two ledgers and classify it as pre-existing,
+           ordinary wear and tear, new damage, damage beyond a documented baseline, or needs review.</p>
+      </article>
+      <article class="step-card">
+        <span class="step-num">4</span>
+        <h3>Claim check &amp; dispute letter</h3>
+        <p>Enter the landlord's line items. Each claim is matched to the evidence row, given a verdict and a
+           recommended amount, then written into a formal letter with timestamp citations and an evidence manifest.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="why">
+  <div class="wrap">
+    <p class="kicker">Why it holds up</p>
+    <h2>The model reports what it sees. The rules decide what you owe.</h2>
+    <div class="why-grid">
+      <article class="why-card">
+        <h3>No generated arithmetic</h3>
+        <p>The language model never decides a verdict or a dollar amount. Classifications, totals and the letter
+           all come from deterministic code over the structured ledger — so every number is reproducible.</p>
+      </article>
+      <article class="why-card">
+        <h3>Built for Nemotron 3.5 Super VL</h3>
+        <p>One multimodal model call per walkthrough uses its 1M-token context for long frame sets and its
+           structured-output and reasoning support. Requests go straight to
+           <code>api.tokenfactory.nebius.com</code>, never through a third-party router.</p>
+      </article>
+      <article class="why-card">
+        <h3>Optional Tavily rule lookup</h3>
+        <p>When <code>TAVILY_API_KEY</code> is configured, each analysis performs a live Tavily Search for the
+           jurisdiction's deposit-return rule and stores the top sources beside the bundled reference.</p>
+      </article>
+      <article class="why-card">
+        <h3>Local-first and private</h3>
+        <p>Cases live on your machine as plain files. Nothing is uploaded anywhere except the frames sent to
+           the Nebius endpoint when you run in live mode. Every artifact is hashed for a tamper-evident manifest.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="new-case">
+  <div class="wrap new-case-grid">
+    <div>
+      <p class="kicker">Start a case</p>
+      <h2>Use your own move-in and move-out recordings</h2>
+      <p class="muted">
+        Create a case, upload the two walkthroughs (video or photos), and run the analysis.
+        {% if runtime.mode == 'mock' %}
+        <strong>This instance is in offline demo mode</strong> (no <code>NEBIUS_API_KEY</code>): the bundled sample case
+        works end to end with scripted observations, while your own recordings need a Nebius Token Factory key.
+        {% else %}
+        Live mode is on: your recordings are analyzed by <code>{{ runtime.model }}</code> on Nebius Token Factory.
+        {% endif %}
+      </p>
+      <ol class="mini-steps">
+        <li>Create the case below and open it.</li>
+        <li>Upload the move-in walkthrough and the move-out walkthrough.</li>
+        <li>Press <em>Run analysis</em> → review the ledger → enter the landlord's deductions → download the letter.</li>
+      </ol>
+    </div>
+    <form class="card form-card" method="post" action="{{ url_for('create_case') }}">
+      <label>Rental address
+        <input type="text" name="address" required placeholder="e.g. 12 Harbor Ave, Apt 3B, Oakland, CA" maxlength="160">
+      </label>
+      <div class="form-row">
+        <label>Jurisdiction
+          <select name="jurisdiction">
+            <option value="US-CA">California, USA (US-CA)</option>
+            <option value="KR">South Korea (KR)</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </label>
+        <label>Currency
+          <select name="currency">
+            <option value="USD">USD ($)</option>
+            <option value="KRW">KRW (₩)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Move-in date
+          <input type="date" name="move_in_date">
+        </label>
+        <label>Move-out date
+          <input type="date" name="move_out_date">
+        </label>
+      </div>
+      <label>Security deposit (optional)
+        <input type="text" name="deposit_amount" inputmode="decimal" placeholder="3200">
+      </label>
+      <button class="btn primary" type="submit">Create case →</button>
+    </form>
+  </div>
+
+  {% if cases %}
+  <div class="wrap">
+    <h3 class="recent-title">Recent cases on this machine</h3>
+    <ul class="case-list">
+      {% for c in cases %}
+      <li>
+        <a href="{{ url_for('case_overview', case_id=c.id) }}">
+          <span class="case-list-addr">{{ c.address }}</span>
+          <span class="case-list-meta">{{ c.status.replace('_', ' ') }} · {{ c.updated_at[:16].replace('T', ' ') }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

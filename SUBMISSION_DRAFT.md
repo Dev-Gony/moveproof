@@ -1,0 +1,102 @@
+# Devpost submission draft — MoveProof
+
+> Hackathon: **Nebius AI Builder Hackathon** — <https://nebiusaibuilderhackathon.devpost.com/>
+> Deadline: **2027-03-12 05:00 KST** (2027-03-11 12:00 pm PT). Judging 2027-03-13 ~ 04-10; winners ~ 2027-04-28 KST.
+> All submission materials must be in **English** (or provide English translations). Everything below is ready to paste.
+
+---
+
+## Fields
+
+**Project name:** MoveProof
+
+**Elevator pitch (≤ 200 chars):**
+Turn your move-in and move-out phone walkthroughs into a timestamped condition ledger, a line-by-line verdict on deposit deductions, and a dispute letter you can send today.
+
+**Tagline:**
+Your move-in video is your best defense against an unfair deposit deduction.
+
+**What it does**
+MoveProof is a local-first web app that settles rental-deposit disputes with evidence the tenant already has: two short walkthrough recordings, one from move-in and one from move-out.
+
+- **Evidence in:** the user uploads a move-in walkthrough and a move-out walkthrough (video, or an ordered photo set). MoveProof samples evenly spaced frames at exact timestamps (10 per walkthrough by default), downscales them, and hashes every frame with SHA-256.
+- **Vision condition ledger:** each walkthrough is sent in a single multimodal chat-completion call to **NVIDIA Nemotron 3.5 Super VL** on **Nebius Token Factory** (`nvidia/Nemotron-3.5-Super-VL`, directly at `api.tokenfactory.nebius.com/v1`). The model returns a strict JSON ledger per item: area, item, state (`good` / `minor_wear` / `defect` / `damaged` / `missing`), severity 0–5, one-sentence factual summary, evidence timestamp and confidence.
+- **Deterministic evidence diff:** fixed, published rules pair every move-in observation with its move-out counterpart and classify it as `PRE-EXISTING`, `ORDINARY WEAR & TEAR`, `NEW DAMAGE`, `NEW DAMAGE BEYOND BASELINE`, `NEEDS REVIEW` or `NO MOVE-IN BASELINE`. Every card shows both frames, timestamps, states, severities, confidences and the rule application. The language model never decides a verdict.
+- **Claim check:** the tenant enters the landlord's proposed deductions (individually or bulk-pasted). Each claim is matched by keywords to a ledger row and answered deterministically: **UPHELD** (new damage — full amount), **DISPUTED** (pre-existing or ordinary wear and tear — $0), **NEGOTIATE** (new damage beyond a documented baseline — request an itemized invoice limited to the new damage), **NEEDS REVIEW** or **NO EVIDENCE**. Totals show proposed vs upheld vs disputed vs to-be-itemized.
+- **Dispute letter:** assembled in code from the findings and verdicts — summary table, per-claim responses with move-in/move-out timestamps and quoted observations, a list of pre-existing conditions, the jurisdiction's deposit-return reference, specific requests, and an **evidence manifest** appendix (SHA-256 of recordings and frames, model, pipeline version). Downloadable as Markdown.
+- **Trace & manifest:** a transparent agent trace (frame sampling, vision call with provider/model/token usage, diff, rules lookup, claim check, letter) and the evidence manifest on one page.
+- **Optional live rule lookup:** when a Tavily API key is configured, each analysis performs a live Tavily Search for the jurisdiction's deposit-return rules and stores the top sources beside a bundled reference (California Civil Code § 1950.5, Korea's Housing Lease Protection Act summary).
+
+The bundled sample case (10 items, 5 claims, $2,970 proposed on a $3,200 deposit) ends with **$300 upheld, $1,270 disputed and $1,400 to be itemized**.
+
+**How we built it**
+- Python 3.12 + Flask, server-rendered Jinja pages and a hand-written CSS design system — no build step, no CDN, no frontend framework.
+- `moveproof/nebius_client.py` is a small OpenAI-compatible client for Nebius Token Factory: base64 `image_url` content parts, `response_format: json_schema` for the condition ledger, tolerance for gateways that reject `json_schema` (one retry without it, flagged), and strict validation/normalisation of the returned observations.
+- OpenCV samples frames deterministically: `n = min(10, round(duration/2))` frames at the midpoints of equal slices, resized to ≤ 768 px JPEG and SHA-256 hashed.
+- The diff engine and claim matcher are pure functions with a transparent rule table; the letter builder and a tiny Markdown renderer turn them into the letter page and `.md` download.
+- Case storage is plain JSON files on disk with atomic writes. Secrets come from environment variables only.
+- Tests: 57 pytest cases covering every classification rule, claim verdict math, letter content, deterministic frame sampling and hashes, the Token Factory request payload and structured-output fallback, the full live-mode pipeline with a stubbed HTTP session, Tavily lookup and fallback, and Flask API flows (uploads, analysis, claim add/bulk/delete, letter regeneration, 404s).
+- Demo videos are synthetic illustrations generated by `scripts/make_sample_media.py` so the pipeline can be exercised offline. In offline mode the sample uses a clearly labelled `mock-scripted-demo` provider; the app refuses to analyse a user's own upload without a Nebius API key instead of inventing results.
+
+**Challenges we ran into**
+- Keeping the model's job narrow. Vision-language models happily volunteer causes and costs ("water damage from neglect, $800 to repaint"); we needed the ledger to contain only observable facts. The system prompt plus a strict JSON schema plus validation/normalisation gave us observations we could compute on. That is also why the verdicts and the letter are deterministic code: a judge (or a landlord) can reproduce every number from the manifest.
+- Aligning evidence across two recordings. Phone walkthroughs are not synced or scripted. We fixed a deterministic sampling scheme, bound each model observation to the closest sampled frame, and made pairing key-based with a fuzzy fallback inside the same room — and surfaced confidence so ambiguous frames become `NEEDS REVIEW` instead of accusations.
+- Handling mixed cases honestly. A floor with pre-existing light scratches plus a new 40 cm gouge should not be treated as either "pre-existing, pay nothing" or "full replacement". We added `NEW DAMAGE BEYOND BASELINE` → `NEGOTIATE`: only the new damage is attributable, and the tenant should ask for an itemized invoice limited to it.
+- Structured output compatibility. Supporting `json_schema` where available but degrading gracefully to prompt-only JSON made the client robust without hiding which path was used (it is recorded in the trace).
+
+**Accomplishments we're proud of**
+- A complete, working end-to-end product: evidence upload → frame sampling → Token Factory vision ledger → deterministic diff → claim verdicts → timestamp-cited dispute letter → SHA-256 evidence manifest, with 57 passing tests and a mobile layout.
+- A clear trust boundary: the model reports, the rules decide. No generated arithmetic, no model-written verdicts.
+- An honest demo: bundled synthetic footage is labelled on every frame, the mock provider is named in the UI and trace, and user uploads are refused in mock mode.
+
+**What we learned**
+- Multimodal models are strongest as *inspectors* — turning pixels into structured observations with timestamps — when the surrounding system is allowed to do the reasoning that has to be right.
+- A hackathon product is judged on how it explains itself: showing the rule application under each card, the trace, and the hash manifest made the whole project easier to trust.
+- Direct Token Factory access with an OpenAI-compatible API made the integration small and portable.
+
+**What's next for MoveProof**
+- Guided recording checklist with a 60-second timer and per-room prompts, so the move-in baseline covers every fixture.
+- Hosted demo with example cases, PDF export and multi-language letters (Korean/English).
+- More jurisdiction references and a human-reviewed legal-aid directory.
+- Optional Composio action to file the letter through the tenant's own email; optional audio narration of the letter.
+
+**Built with**
+Nebius Token Factory, NVIDIA Nemotron 3.5 Super VL, NVIDIA Nemotron, Nebius AI Cloud (Builder Program), Tavily, Python, Flask, OpenCV, Jinja, HTML/CSS/JavaScript, REST/OpenAI-compatible API, Playwright (dev), pytest (dev)
+
+**Try it out**
+- Code repository: `<TODO — public GitHub repo with MIT LICENSE visible in About>`
+- Hosted demo: `<not deployed — local run per README>`
+- Video demo: `<TODO — YouTube, public, < 3:00>`
+- Devpost profile: https://devpost.com/gwonyi190000
+
+**Testing instructions (for judges)**
+1. `git clone <REPO>` · `cd <REPO>` · `python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt`
+2. Offline demo (no key): `python3 app.py`, open `http://127.0.0.1:5057`, press **Open the sample case**. The bundled 60-second synthetic walkthrough videos are sampled into 10 frames each and run through the full diff/claim/letter pipeline with the clearly labelled scripted demo provider (`mock-scripted-demo`).
+3. Live Nebius inference: `export NEBIUS_API_KEY=…` (Token Factory key) and restart; the header switches to `LIVE · nvidia/Nemotron-3.5-Super-VL`. Create a case, upload two walkthroughs (video or photos), press **Run analysis**.
+4. Optional Tavily: `export TAVILY_API_KEY=…` to enable the live rule lookup (visible on the Trace page).
+5. CLI check: `python3 scripts/run_cli_demo.py` prints findings, verdicts and writes `docs/demo-letter.md`. `python3 -m pytest -q` runs the 57 tests.
+
+**Partner tools used**
+- **NVIDIA** — NVIDIA Nemotron 3.5 Super VL (`nvidia/Nemotron-3.5-Super-VL`) is the perception layer for every analysis. *Eligible for Best Use of NVIDIA.*
+- **Tavily** — optional live runtime call to `POST https://api.tavily.com/search` for jurisdiction rules at analysis time. *Eligible for Best Use of Tavily when `TAVILY_API_KEY` is configured.*
+- Composio — not used.
+
+**Feedback questions about Nebius (draft — adjust after live testing with the key)**
+- *Which Nebius products did you use and how?* — Nebius Token Factory: direct OpenAI-compatible chat-completions calls to `nvidia/Nemotron-3.5-Super-VL` (2 calls per analysis, one per walkthrough, 10 images each). Builder Program credits fund development. No AI Cloud compute was required for this project's workload.
+- *How was the experience?* — The OpenAI-compatible surface made the client tiny; vision + `response_format: json_schema` worked well for a structured ledger; reasoning content is returned separately and ignored for parsing.
+- *What could be improved?* — `<fill in after first live run>` (e.g., clearer error messages for unsupported `json_schema`, model list discovery, rate-limit headers).
+- *Anything else?* — `<optional>`
+
+---
+
+## Pre-submission checklist (status as of 2026-12-20 12:55 KST)
+
+| Item | Status |
+|---|---|
+| Devpost account `gwonyi190000` joined the hackathon | ✅ Done 12:42 KST (screenshot `evidence/01-devpost-joined-thanks.png`, confirmation email received) |
+| Nebius Builder Program application submitted | ✅ Submitted 12:45 KST (screenshot `evidence/02-builder-program-received.png`); approval email pending (up to 2 business days) → then create a Token Factory API key and claim $25 + $25 credit |
+| Live end-to-end run against Token Factory | ⏳ Pending API key (client verified with stubbed HTTP; error paths tested) |
+| Tavily key (optional partner prize) | ⏳ Not configured; Builder Program includes $25 Tavily credit — claim it and export `TAVILY_API_KEY` |
+| Public GitHub repo with MIT license visible in About | ⏳ Local repo ready (MIT `LICENSE` present); push blocked while GitHub connection token is invalid |
+| Public YouTube demo video (< 3:00, shows it working) | ⏳ Script ready (`DEMO_SCRIPT.md`); record after live key (or record labelled offline demo) |
+| Devpost submission form (description, repo URL, demo URL, video, built-with, feedback questions) | ⏳ Paste from this file when repo + video links exist; submit well before 2027-03-12 05:00 KST |

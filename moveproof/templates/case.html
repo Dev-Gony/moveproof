@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}{{ case.address }} — MoveProof{% endblock %}
+
+{% block content %}
+{% set has_media = case.media.move_in and case.media.move_out %}
+{% set has_findings = case.findings|length > 0 %}
+<section class="page-head">
+  <div class="wrap">
+    <a class="crumb" href="{{ url_for('index') }}">← All cases</a>
+    <div class="case-title-row">
+      <div>
+        <h1>{{ case.address }}</h1>
+        <p class="sub">
+          {{ case.jurisdiction }}
+          {% if case.move_in_date %} · move-in {{ case.move_in_date }}{% endif %}
+          {% if case.move_out_date %} → move-out {{ case.move_out_date }}{% endif %}
+          {% if case.deposit_amount is not none %} · deposit {{ case.deposit_amount|money(case.currency) }}{% endif %}
+        </p>
+      </div>
+      <div class="case-actions">
+        <form method="post" action="{{ url_for('analyze', case_id=case.id) }}">
+          <button class="btn primary" type="submit">{{ 'Re-run analysis' if has_findings else 'Run analysis' }} →</button>
+        </form>
+      </div>
+    </div>
+
+    <ol class="stepper">
+      <li class="{{ 'done' if has_media else 'current' }}"><a href="{{ url_for('case_overview', case_id=case.id) }}"><span class="st-num">1</span><span class="st-name">Evidence</span></a></li>
+      <li class="{{ 'done' if case.analyzed_at else ('current' if has_media else '') }}"><a href="{{ url_for('case_overview', case_id=case.id) }}"><span class="st-num">2</span><span class="st-name">Analysis</span></a></li>
+      <li class="{{ 'done' if has_findings else '' }}"><a href="{{ url_for('ledger', case_id=case.id) if has_findings else '#' }}"><span class="st-num">3</span><span class="st-name">Ledger &amp; diff</span></a></li>
+      <li class="{{ 'done' if case.claim_results else ('current' if has_findings else '') }}"><a href="{{ url_for('claims_page', case_id=case.id) }}"><span class="st-num">4</span><span class="st-name">Claim check</span></a></li>
+      <li class="{{ 'done' if case.letter else '' }}"><a href="{{ url_for('letter_page', case_id=case.id) if case.letter else '#' }}"><span class="st-num">5</span><span class="st-name">Dispute letter</span></a></li>
+      <li class="{{ 'done' if case.trace else '' }}"><a href="{{ url_for('trace_page', case_id=case.id) }}"><span class="st-num">6</span><span class="st-name">Trace &amp; manifest</span></a></li>
+    </ol>
+
+    {% if case.is_demo %}
+    <div class="notice demo">
+      <strong>Bundled sample case.</strong> The two walkthrough videos are synthetic illustrations generated for this demo,
+      and in offline mode the observations come from the scripted demo fixture (<code>mock-scripted-demo</code>) — not from a model call.
+      Set <code>NEBIUS_API_KEY</code> to run <code>nvidia/Nemotron-3.5-Super-VL</code> live on real recordings.
+    </div>
+    {% endif %}
+    {% if runtime.mode == 'mock' and not case.is_demo %}
+    <div class="notice warn">
+      <strong>Offline demo mode.</strong> No <code>NEBIUS_API_KEY</code> is configured, so your own uploaded recordings cannot be analyzed yet.
+      Add the key (Nebius Builder Program credits) and restart to switch to live inference.
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <h2 class="section-title">1 · Evidence</h2>
+    <div class="evidence-panels">
+      {% for phase in ['move_in', 'move_out'] %}
+      {% set media = case.media[phase] %}
+      {% set title = 'Move-in walkthrough' if phase == 'move_in' else 'Move-out walkthrough' %}
+      <article class="evidence-panel">
+        <header>
+          <h3><span class="dot {{ 'in' if phase == 'move_in' else 'out' }}"></span>{{ title }}</h3>
+          <span class="date-chip">{{ case[phase ~ '_date'] or 'date not set' }}</span>
+        </header>
+        {% if media %}
+        <dl class="meta">
+          <div><dt>File</dt><dd>{{ media.filename }}</dd></div>
+          <div><dt>Size</dt><dd>{{ '{:,}'.format(media.bytes) }} bytes{% if media.duration_sec %} · {{ media.duration_sec }}s{% endif %}</dd></div>
+          <div><dt>SHA-256</dt><dd class="mono" title="{{ media.sha256 }}">{{ media.sha256[:24] }}…</dd></div>
+          {% if media.synthetic %}<div><dt>Source</dt><dd>synthetic demo footage</dd></div>{% endif %}
+        </dl>
+        {% if case.frames[phase] %}
+        <div class="thumb-strip">
+          {% for f in case.frames[phase] %}
+          <figure>
+            <img src="{{ url_for('frame_file', case_id=case.id, filename=f.file) }}" alt="Sampled frame at {{ f.ts }}s">
+            <figcaption>{{ f.ts|tslabel if f.kind == 'video' else 'photo ' ~ (f.index + 1) }}</figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+        {% endif %}
+        <details class="replace">
+          <summary>Replace this recording</summary>
+          {% include "_upload_form.html" %}
+        </details>
+        {% else %}
+        <p class="muted">No {{ 'move-in' if phase == 'move_in' else 'move-out' }} walkthrough yet. Upload one video (mp4/mov/m4v/webm) or an ordered photo set.</p>
+        {% include "_upload_form.html" %}
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if has_findings %}
+<section class="section tight">
+  <div class="wrap">
+    <h2 class="section-title">2 · Findings at a glance</h2>
+    <div class="summary-chips">
+      {% for key, n in summary.items() if key in class_labels and n > 0 %}
+      <span class="chip {{ key }}"><strong>{{ n }}</strong> {{ class_labels[key]|lower }}</span>
+      {% endfor %}
+      <span class="chip neutral"><strong>{{ summary.total }}</strong> items compared</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn primary" href="{{ url_for('ledger', case_id=case.id) }}">Open condition ledger →</a>
+      {% if case.claim_results %}
+      <a class="btn ghost" href="{{ url_for('claims_page', case_id=case.id) }}">Claim check ({{ case.claim_results.totals.claimed|money(case.currency) }} claimed)</a>
+      {% if case.letter %}<a class="btn ghost" href="{{ url_for('letter_page', case_id=case.id) }}">Dispute letter →</a>{% endif %}
+      {% else %}
+      <a class="btn ghost" href="{{ url_for('claims_page', case_id=case.id) }}">Check the landlord's deductions →</a>
+      {% endif %}
+      <a class="btn ghost" href="{{ url_for('trace_page', case_id=case.id) }}">Trace &amp; evidence manifest</a>
+    </div>
+  </div>
+</section>
+{% elif has_media %}
+<section class="section tight">
+  <div class="wrap">
+    <p class="muted">Both walkthroughs are registered. Press <strong>Run analysis</strong> to sample frames, build the condition ledgers and compare them.</p>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

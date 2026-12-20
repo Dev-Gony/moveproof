@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Condition ledger — {{ case.address }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <a class="crumb" href="{{ url_for('case_overview', case_id=case.id) }}">← {{ case.address }}</a>
+    <div class="case-title-row">
+      <div>
+        <h1>Condition ledger &amp; evidence diff</h1>
+        <p class="sub">
+          Move-in {{ case.move_in_date or '—' }} vs move-out {{ case.move_out_date or '—' }}
+          · analysis mode <code>{{ case.analysis_mode or runtime.mode }}</code>
+        </p>
+      </div>
+      <div class="case-actions">
+        <a class="btn ghost" href="{{ url_for('claims_page', case_id=case.id) }}">Claim check →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    {% if not case.findings %}
+    <div class="empty">
+      <h2>No findings yet</h2>
+      <p>The analysis has not been run for this case. Go back and press <strong>Run analysis</strong>.</p>
+      <a class="btn primary" href="{{ url_for('case_overview', case_id=case.id) }}">Back to case</a>
+    </div>
+    {% else %}
+    <div class="summary-chips">
+      {% for key, n in summary.items() if key in class_labels %}
+      <span class="chip {{ key }}{% if n == 0 %} zero{% endif %}"><strong>{{ n }}</strong> {{ class_labels[key]|lower }}</span>
+      {% endfor %}
+    </div>
+
+    <div class="legend">
+      <span><strong>How to read this:</strong></span>
+      <span class="badge pre_existing">PRE-EXISTING</span> already documented at move-in →
+      <span class="badge normal_wear">ORDINARY WEAR &amp; TEAR</span> normal aging →
+      <span class="badge aggravated">NEW DAMAGE BEYOND BASELINE</span> baseline exists, something new added →
+      <span class="badge tenant_damage">NEW DAMAGE</span> good at move-in, damaged at move-out →
+      <span class="badge unclear">NEEDS REVIEW</span> low confidence / ambiguous →
+      <span class="badge baseline_missing">NO MOVE-IN BASELINE</span> only seen at move-out
+    </div>
+
+    <div class="finding-list">
+      {% for f in case.findings %}
+      <article class="finding {{ f.classification }}">
+        <header class="finding-head">
+          <div>
+            <span class="badge {{ f.classification }}">{{ class_labels[f.classification] }}</span>
+            <h3>{{ f.area }} — {{ f.item }}</h3>
+          </div>
+          <span class="conf" title="Minimum confidence of the matched observations">confidence {{ '%.2f'|format(f.confidence) }}</span>
+        </header>
+
+        <div class="evidence-grid two">
+          {% for side, label in [('move_in', 'MOVE-IN'), ('move_out', 'MOVE-OUT')] %}
+          {% set ev = f[side] %}
+          <div class="ev-col">
+            <span class="ev-tag {{ 'move-in' if side == 'move_in' else 'move-out' }}">{{ label }}{% if ev %} · {{ ev.ts_label }}{% endif %}</span>
+            {% if ev %}
+            {% if ev.frame %}
+            <img src="{{ url_for('frame_file', case_id=case.id, filename=ev.frame) }}" alt="{{ label }} evidence frame at {{ ev.ts_label }}">
+            {% endif %}
+            <div class="ev-meta">
+              <span class="state-pill {{ ev.state }}">{{ ev.state.replace('_', ' ') }}</span>
+              <span class="sev" title="severity {{ ev.severity }} of 5">
+                {% for i in range(5) %}<i class="{{ 'on' if i < ev.severity else '' }}"></i>{% endfor %}
+              </span>
+              <span class="ev-conf">conf {{ '%.2f'|format(ev.confidence) }}</span>
+            </div>
+            <p class="ev-summary">{{ ev.summary }}</p>
+            {% else %}
+            <p class="ev-missing">Not recorded at move-in.</p>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+
+        <footer class="finding-why">
+          <span class="why-label">Rule application</span>
+          <p>{{ f.rationale }}</p>
+        </footer>
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

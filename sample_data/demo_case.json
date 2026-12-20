@@ -1,0 +1,44 @@
+{
+  "id": "demo",
+  "address": "12 Harbor Ave, Apt 3B, Oakland, CA 94607",
+  "jurisdiction": "US-CA",
+  "currency": "USD",
+  "deposit_amount": 3200.0,
+  "dates": {"move_in": "2026-03-15", "move_out": "2026-11-28"},
+  "tenant_name": "",
+  "landlord_name": "Bayside Property Management",
+  "videos": {"move_in": "movein_demo.mp4", "move_out": "moveout_demo.mp4"},
+  "claims": [
+    {"label": "Wall repaint - living room moisture stain", "amount": 650.0, "area_hint": "living room"},
+    {"label": "Hardwood floor full replacement - scratches and gouge", "amount": 1400.0, "area_hint": "living room"},
+    {"label": "Bathroom mold remediation", "amount": 400.0, "area_hint": "bathroom"},
+    {"label": "Bathroom vanity mirror replacement", "amount": 300.0, "area_hint": "bathroom"},
+    {"label": "Closet door repair - rollers off track", "amount": 220.0, "area_hint": "bedroom"}
+  ],
+  "mock_observations": {
+    "move_in": [
+      {"target_ts": 3, "area": "Living room", "item": "Hardwood floor", "state": "minor_wear", "severity": 1, "summary": "Light surface scratches near the entry; boards are flat and secure.", "confidence": 0.88},
+      {"target_ts": 9, "area": "Living room", "item": "West wall", "state": "defect", "severity": 3, "summary": "Dark damp patch (about 30 cm) with bubbling paint at the lower west wall.", "confidence": 0.92},
+      {"target_ts": 15, "area": "Kitchen", "item": "Countertop", "state": "defect", "severity": 2, "summary": "12 cm chip on the front edge of the laminate countertop beside the sink.", "confidence": 0.90},
+      {"target_ts": 21, "area": "Kitchen", "item": "Oven door", "state": "minor_wear", "severity": 1, "summary": "Fine scratch on the oven door glass; door opens and closes normally.", "confidence": 0.83},
+      {"target_ts": 27, "area": "Bathroom", "item": "Ceiling above shower", "state": "defect", "severity": 3, "summary": "Brown mold patch (about 20 cm) on the ceiling above the shower.", "confidence": 0.90},
+      {"target_ts": 33, "area": "Bathroom", "item": "Bathtub", "state": "defect", "severity": 2, "summary": "Small enamel chip on the rim; drain and tap work.", "confidence": 0.85},
+      {"target_ts": 39, "area": "Bedroom", "item": "Closet door", "state": "minor_wear", "severity": 1, "summary": "Sliding door rollers squeak; door still slides along the track.", "confidence": 0.80},
+      {"target_ts": 45, "area": "Hallway", "item": "Door frame trim", "state": "defect", "severity": 2, "summary": "Dent on the left door-frame trim at knee height.", "confidence": 0.82},
+      {"target_ts": 51, "area": "Bathroom", "item": "Vanity mirror", "state": "good", "severity": 0, "summary": "Mirror glass is intact and clear; no cracks or chips.", "confidence": 0.86},
+      {"target_ts": 57, "area": "Bedroom", "item": "Window sill", "state": "defect", "severity": 1, "summary": "Hairline crack in the window-sill grout; no visible water damage.", "confidence": 0.79}
+    ],
+    "move_out": [
+      {"target_ts": 3, "area": "Living room", "item": "Hardwood floor", "state": "damaged", "severity": 3, "summary": "Earlier light scratches remain, plus a new 40 cm gouge in front of the sofa.", "confidence": 0.88},
+      {"target_ts": 9, "area": "Living room", "item": "West wall", "state": "defect", "severity": 3, "summary": "Same dark damp patch with bubbling paint at the lower west wall; no change in size.", "confidence": 0.91},
+      {"target_ts": 15, "area": "Kitchen", "item": "Countertop", "state": "defect", "severity": 2, "summary": "Same 12 cm chip on the countertop front edge; no new damage.", "confidence": 0.88},
+      {"target_ts": 21, "area": "Kitchen", "item": "Oven door", "state": "minor_wear", "severity": 1, "summary": "Fine scratch on the oven door glass unchanged; glass is intact.", "confidence": 0.84},
+      {"target_ts": 27, "area": "Bathroom", "item": "Ceiling above shower", "state": "defect", "severity": 3, "summary": "Same mold patch above the shower, about the same size as at move-in.", "confidence": 0.87},
+      {"target_ts": 33, "area": "Bathroom", "item": "Bathtub", "state": "defect", "severity": 2, "summary": "Same small enamel chip on the rim.", "confidence": 0.85},
+      {"target_ts": 39, "area": "Bedroom", "item": "Closet door", "state": "minor_wear", "severity": 2, "summary": "Squeaking rollers still squeak and a track screw is loose; door still slides.", "confidence": 0.78},
+      {"target_ts": 45, "area": "Hallway", "item": "Door frame trim", "state": "defect", "severity": 2, "summary": "Same dent on the left door-frame trim.", "confidence": 0.83},
+      {"target_ts": 51, "area": "Bathroom", "item": "Vanity mirror", "state": "damaged", "severity": 3, "summary": "A crack runs across the lower-right corner of the mirror.", "confidence": 0.90},
+      {"target_ts": 57, "area": "Bedroom", "item": "Window sill", "state": "defect", "severity": 1, "summary": "Same hairline crack in the window-sill grout.", "confidence": 0.81}
+    ]
+  }
+}

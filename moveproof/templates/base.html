@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MoveProof — walkthrough evidence for renters{% endblock %}</title>
+  <meta name="description" content="MoveProof turns two phone walkthroughs (move-in and move-out) into a timestamped condition ledger, a line-by-line verdict on deposit deductions, and a dispute letter.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317233B'/%3E%3Cpath d='M16 6l8 3.5v6.2c0 4.6-3.3 8.4-8 10.3-4.7-1.9-8-5.7-8-10.3V9.5z' fill='none' stroke='%23F4EEDF' stroke-width='2'/%3E%3Cpath d='M11.5 16.2l3.1 3.1 6-6.4' fill='none' stroke='%23E8A55A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="{{ url_for('index') }}">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="7" fill="#17233B"/><path d="M16 6l8 3.5v6.2c0 4.6-3.3 8.4-8 10.3-4.7-1.9-8-5.7-8-10.3V9.5z" fill="none" stroke="#F4EEDF" stroke-width="2"/><path d="M11.5 16.2l3.1 3.1 6-6.4" fill="none" stroke="#E8A55A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text"><strong>MoveProof</strong><small>walkthrough evidence for renters</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="{{ url_for('index') }}#how">How it works</a>
+      <a href="{{ url_for('index') }}#new-case">New case</a>
+      <form method="post" action="{{ url_for('demo') }}" class="inline-form">
+        <button class="nav-btn" type="submit">Sample case</button>
+      </form>
+    </nav>
+    <span class="mode-pill {{ runtime.mode }}" title="Effective inference provider">
+      {% if runtime.mode == 'live' %}LIVE · {{ runtime.model }}{% else %}OFFLINE DEMO · mock provider{% endif %}
+    </span>
+  </div>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="wrap flashes" role="status">
+    {% for cat, msg in messages %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div>
+      <strong>MoveProof {{ app_version }}</strong> — decision support built from the tenant's own walkthrough recordings. Not legal advice.
+    </div>
+    <div class="footer-tech">
+      Nemotron 3.5 Super VL via Nebius Token Factory · optional Tavily rule lookup · <a href="{{ url_for('healthz') }}">/healthz</a>
+    </div>
+  </div>
+</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

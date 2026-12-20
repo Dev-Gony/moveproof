@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Dispute letter — {{ case.address }}{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="wrap">
+    <a class="crumb" href="{{ url_for('case_overview', case_id=case.id) }}">← {{ case.address }}</a>
+    <div class="case-title-row">
+      <div>
+        <h1>Dispute letter</h1>
+        <p class="sub">Assembled deterministically from the condition ledger and claim verdicts — every timestamp cites the recording.</p>
+      </div>
+      <div class="case-actions">
+        <a class="btn ghost" href="{{ url_for('claims_page', case_id=case.id) }}">← Claim check</a>
+        {% if letter_md %}
+        <a class="btn primary" href="{{ url_for('letter_md', case_id=case.id) }}">Download .md</a>
+        <button class="btn ghost" type="button" id="copy-letter" data-letter-url="{{ url_for('letter_md', case_id=case.id) }}">Copy Markdown</button>
+        <form method="post" action="{{ url_for('letter_regenerate', case_id=case.id) }}">
+          <button class="btn ghost" type="submit">Rebuild</button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    {% if not letter_html %}
+    <div class="empty">
+      <h2>No letter yet</h2>
+      <p>The dispute letter is generated once at least one proposed deduction has been checked against the ledger.</p>
+      <a class="btn primary" href="{{ url_for('claims_page', case_id=case.id) }}">Go to claim check →</a>
+    </div>
+    {% else %}
+    <article class="letter-paper" id="letter-paper">
+      {{ letter_html|safe }}
+    </article>
+    <p class="muted small-note letter-foot">
+      This letter is decision support generated from your own recordings, not legal advice. Review it before sending.
+    </p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

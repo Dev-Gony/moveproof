@@ -1,0 +1,10 @@
+<form class="upload-form" method="post" action="{{ url_for('upload', case_id=case.id) }}" enctype="multipart/form-data">
+  <input type="hidden" name="phase" value="{{ phase }}">
+  <label class="file-label">Video or photos
+    <input type="file" name="files" multiple required accept="video/mp4,video/quicktime,video/x-m4v,video/webm,image/jpeg,image/png,image/webp,.mp4,.mov,.m4v,.webm,.jpg,.jpeg,.png,.webp">
+  </label>
+  <label>Captured on
+    <input type="date" name="captured_date" value="{{ case[phase ~ '_date'] or '' }}">
+  </label>
+  <button class="btn small" type="submit">Upload</button>
+</form>

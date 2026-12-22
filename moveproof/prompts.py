@@ -85,6 +85,7 @@ def build_user_content(
     image_part_builder,
     address: str = "",
     date_str: str = "",
+    start_index: int = 0,
 ) -> list[dict]:
     label = "MOVE-IN (baseline)" if phase == "move_in" else "MOVE-OUT (after vacating)"
     intro = (
@@ -95,7 +96,8 @@ def build_user_content(
         "Build the condition ledger for this phase. Respond with JSON only."
     )
     parts: list[dict] = [{"type": "text", "text": intro}]
-    for i, (fr, path) in enumerate(zip(frames, frame_paths)):
+    for j, (fr, path) in enumerate(zip(frames, frame_paths)):
+        i = start_index + j
         parts.append({"type": "text", "text": frame_label(i, fr["ts"], fr.get("kind", "video"))})
         parts.append(image_part_builder(path))
     return parts
@@ -108,13 +110,14 @@ def build_messages(
     image_part_builder,
     address: str = "",
     date_str: str = "",
+    start_index: int = 0,
 ) -> list[dict]:
     return [
         {"role": "system", "content": SYSTEM_PROMPT},
         {
             "role": "user",
             "content": build_user_content(
-                phase, frames, frame_paths, image_part_builder, address, date_str
+                phase, frames, frame_paths, image_part_builder, address, date_str, start_index
             ),
         },
     ]

@@ -33,7 +33,7 @@ More screenshots (desktop + mobile): [`docs/screenshots/`](docs/screenshots/), a
 
 ## 2. What it does
 
-1. **Evidence** — Upload a move-in walkthrough and a move-out walkthrough (one video each, or an ordered photo set). MoveProof samples evenly spaced frames at exact timestamps (10 frames per walkthrough by default; every frame is hashed with SHA-256).
+1. **Evidence** — Upload a move-in walkthrough and a move-out walkthrough (one video each, or an ordered photo set). MoveProof samples evenly spaced frames at exact timestamps (10 frames per walkthrough by default; every frame is hashed with SHA-256). Frames are sent to the model in batches of at most 8 images per prompt — the Token Factory public endpoint limit — and the ledgers are merged.
 2. **Vision condition ledger** — Each walkthrough goes to **`nvidia/Nemotron-3.5-Super-VL`** on **Nebius Token Factory** in one direct runtime call. The model reads the frames and returns structured JSON observations: `area`, `item`, `state`, `severity`, `summary`, `evidence_timestamp_sec`, `confidence`.
 3. **Deterministic evidence diff** — Fixed, published rules pair every item across the two ledgers and classify it:
    - `PRE-EXISTING` — already documented at move-in, unchanged within tolerance
@@ -76,9 +76,17 @@ Five proposed deductions totalling **$2,970** on a $3,200 deposit:
 |---|---|
 | Runtime call to **Nebius Token Factory** directly | `moveproof/nebius_client.py` calls `POST https://api.tokenfactory.nebius.com/v1/chat/completions` directly — OpenAI-compatible, no third-party router |
 | Model | `nvidia/Nemotron-3.5-Super-VL` (configurable with `NEBIUS_MODEL`) — multimodal (text + images), 1M-token context, structured output, reasoning |
-| Meaningful use of the model | One multimodal call per walkthrough: frames + labels → strict JSON **condition ledger** (JSON-schema `response_format`; falls back to prompt-only JSON if a gateway rejects `json_schema`) |
+| Meaningful use of the model | One multimodal call per walkthrough: frames + labels → strict JSON **condition ledger** (JSON-schema `response_format`; falls back to prompt-only JSON if a gateway rejects `json_schema`). Reasoning is turned off for this extraction call via `chat_template_kwargs.enable_thinking=false`, because Nemotron 3.5 Super VL spends reasoning tokens out of `max_tokens` and can otherwise return empty `content` |
 | NVIDIA bonus eligibility | Every analysis meaningfully uses **NVIDIA Nemotron 3.5 Super VL** as the perception layer |
 | Optional partner tool | **Tavily** — when `TAVILY_API_KEY` is set, each analysis performs a live `POST https://api.tavily.com/search` for the jurisdiction's deposit-return rule and stores the top sources (Best Use of Tavily) |
+
+### Live verification (2026-12-22)
+
+Verified end to end against the real Token Factory endpoint with the Builder Program credits (no card on file):
+
+- **Hosted demo:** <https://moveproof-demo.vercel.app> — read-only snapshot of the live analysis (Vercel Hobby; `NEBIUS_API_KEY` is a server-side `sensitive` env var and `MOVEPROOF_READONLY_DEMO=1` blocks POSTs). Build with `python3 deploy/build_vercel.py`.
+- **Run:** bundled sample case, 10 frames per walkthrough (batched 8 + 2), `nvidia/Nemotron-3.5-Super-VL`, 9.0 s, 20 observations, same verdicts ($2,970 claimed · $300 upheld · $1,270 disputed · $1,400 to itemize), ≈ $0.004 in tokens.
+- **Evidence & log:** [`evidence/live-2026-12-22/`](evidence/live-2026-12-22/) (`live-run-log.md`, credits/API key screenshots, app screenshots).
 
 **Design principle: the model reports; the rules decide.** The language model never decides a verdict, a classification or a dollar amount. It only produces structured observations. Pairing, classification, claim matching, totals and the letter are deterministic code over that ledger — so every number is reproducible and auditable.
 
@@ -124,7 +132,7 @@ python3 app.py
 | `NEBIUS_MODEL` | `nvidia/Nemotron-3.5-Super-VL` | Model id |
 | `MOVEPROOF_MODE` | `auto` | `auto` / `live` / `mock` |
 | `TAVILY_API_KEY` | — | Enables the live Tavily rule lookup |
-| `MOVEPROOF_MAX_FRAMES` | `10` | Max frames sampled per walkthrough |
+| `MOVEPROOF_MAX_FRAMES` | `10` | Max frames sampled per walkthrough (sent in batches of ≤ 8 images per prompt) |
 | `MOVEPROOF_FRAME_WIDTH` | `768` | Max frame width sent to the model |
 | `MOVEPROOF_CONFIDENCE_FLOOR` | `0.55` | Below this, a move-out observation becomes `NEEDS REVIEW` |
 | `MOVEPROOF_DATA_DIR` | `./data` | Case store location |
@@ -179,9 +187,11 @@ scripts/
   make_sample_media.py     renders the synthetic demo videos
   run_cli_demo.py          CLI end-to-end demo (prints verdicts, writes docs/demo-letter.md)
   screenshot.py            Playwright screenshots for docs
-tests/                     pytest suite (57 tests)
+tests/                     pytest suite (58 tests)
 docs/                      screenshots, demo letter
+deploy/build_vercel.py     packages the read-only Vercel Hobby demo (live case snapshot + serverless Flask entry)
 evidence/                  Devpost join & Nebius Builder Program confirmation screenshots
+evidence/live-2026-12-22/  live Token Factory run log, credit/API-key/app screenshots
 ```
 
 ---
@@ -190,7 +200,7 @@ evidence/                  Devpost join & Nebius Builder Program confirmation sc
 
 ```bash
 python3 -m pytest -q
-# 57 passed
+# 58 passed
 ```
 
 Coverage highlights:
@@ -218,7 +228,7 @@ Coverage highlights:
 - **Not legal advice.** The jurisdiction reference is a general summary; confirm current law or talk to a tenant-rights adviser.
 - A walkthrough must actually show the item to serve as baseline evidence; `NO MOVE-IN BASELINE` rows are flagged, not guessed.
 - Photos are treated as an ordered photo set (ordinal evidence labels instead of timestamps).
-- Model spend: two chat completions per analysis (one per walkthrough) at published Nemotron 3.5 Super VL pricing ($0.30 / 1M input, $0.90 / 1M output) — typically cents per walkthrough.
+- Model spend: two chat completions per analysis (one per walkthrough, max 8 frames each) at published Nemotron 3.5 Super VL pricing ($0.30 / 1M input, $0.90 / 1M output). A measured live run of the bundled sample case cost about $0.003 (two calls, 6,752 prompt + 1,290 completion tokens).
 - Roadmap: hosted demo (Render/Fly), audio-guided recording checklist, multi-language letter (KO/EN), PDF export, more jurisdictions, vault-style local encryption, optional Composio action to file the dispute by email.
 
 ## License

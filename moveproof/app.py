@@ -105,6 +105,17 @@ def create_app(data_dir: str | Path | None = None, secret_key: str | None = None
             "app_version": config.VERSION,
         }
 
+    @app.before_request
+    def _readonly_demo_guard():
+        """Hosted demo deployments set MOVEPROOF_READONLY_DEMO=1 to stay read-only."""
+        if os.environ.get("MOVEPROOF_READONLY_DEMO") == "1" and request.method == "POST":
+            flash(
+                "This hosted demo is a read-only snapshot of a live Nebius analysis; "
+                "run MoveProof locally to upload recordings or change the case.",
+                "error",
+            )
+            return redirect(request.referrer or url_for("index"))
+
     # ---- pages ------------------------------------------------------------
     @app.get("/")
     def index():

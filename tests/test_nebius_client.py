@@ -72,14 +72,19 @@ def _frames(tmp_path, n=10):
 
 def test_chat_and_analyze_frames_payload(tmp_path):
     frames, paths = _frames(tmp_path)
-    sess = FakeSession([FakeResp(200, _chat_payload("```json\n" + _ledger_text("move_in") + "\n```"))])
+    text = "```json\n" + _ledger_text("move_in") + "\n```"
+    sess = FakeSession([FakeResp(200, _chat_payload(text)), FakeResp(200, _chat_payload(text))])
     client = nebius_client.NebiusClient(api_key="nb-test", session=sess)
     res = client.analyze_frames("move_in", frames, paths, address="12 Test St", date_str="2026-03-15")
     assert len(res["ledger"]["observations"]) == 10
+    assert res["ledger"]["frames_reviewed"] == 10
     assert res["ledger"]["observations"][0]["area"] == "Living room"
-    assert res["usage"]["total_tokens"] == 1555
+    assert res["usage"]["total_tokens"] == 3110
     assert res["duration_ms"] >= 0 and res["structured_fallback"] is False
 
+    # 10 frames exceed the 8-image prompt limit, so they go out as 8 + 2.
+    assert res["batch_count"] == 2
+    assert len(sess.calls) == 2
     call = sess.calls[0]
     assert call["url"] == "https://api.tokenfactory.nebius.com/v1/chat/completions"
     assert call["headers"]["Authorization"] == "Bearer nb-test"
@@ -87,13 +92,19 @@ def test_chat_and_analyze_frames_payload(tmp_path):
     assert body["model"] == "nvidia/Nemotron-3.5-Super-VL"
     assert body["response_format"]["type"] == "json_schema"
     assert body["response_format"]["json_schema"]["name"] == "condition_ledger"
+    assert body["chat_template_kwargs"]["enable_thinking"] is False
     user_content = body["messages"][1]["content"]
     image_parts = [p for p in user_content if p["type"] == "image_url"]
-    assert len(image_parts) == 10
+    assert len(image_parts) == 8
     assert image_parts[0]["image_url"]["url"].startswith("data:image/jpeg;base64,")
     text_parts = [p["text"] for p in user_content if p["type"] == "text"]
     assert any("MOVE-IN" in t for t in text_parts)
     assert any("Frame 0" in t and "00:03.0" in t for t in text_parts)
+
+    second = sess.calls[1]["json"]["messages"][1]["content"]
+    second_images = [p for p in second if p["type"] == "image_url"]
+    assert len(second_images) == 2
+    assert any("Frame 8" in (p.get("text") or "") for p in second if p["type"] == "text")
 
 
 def test_structured_output_fallback(tmp_path):
@@ -193,10 +204,12 @@ def test_analyze_case_live_path_with_fake_session(isolated, monkeypatch):
 
     sess = FakeSession([
         FakeResp(200, _chat_payload(_ledger_text("move_in"))),
+        FakeResp(200, _chat_payload(_ledger_text("move_in"))),
+        FakeResp(200, _chat_payload(_ledger_text("move_out"))),
         FakeResp(200, _chat_payload(_ledger_text("move_out"))),
     ])
     done = analyzer.analyze_case(case, session=sess)
-    assert len(sess.calls) == 2
+    assert len(sess.calls) == 4  # two batches per walkthrough (10 frames = 8 + 2)
     assert done["ledgers"]["move_in"]["provider"] == "nebius-token-factory"
     assert done["ledgers"]["move_out"]["provider"] == "nebius-token-factory"
     assert done["ledgers"]["move_in"]["model"] == "nvidia/Nemotron-3.5-Super-VL"

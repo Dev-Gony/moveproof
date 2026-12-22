@@ -184,3 +184,10 @@ def test_video_upload_registers_sha256(client, isolated):
     stored = isolated / media["stored_relpath"]
     assert stored.exists() and stored.stat().st_size == sample.stat().st_size
     assert case["media"]["move_out"]["captured_date"] == "2026-11-01"
+
+
+def test_readonly_demo_blocks_post_actions(client, demo, monkeypatch):
+    monkeypatch.setenv("MOVEPROOF_READONLY_DEMO", "1")
+    resp = client.post("/cases/demo/analyze")
+    assert resp.status_code == 302
+    assert client.get("/cases/demo/ledger").status_code == 200

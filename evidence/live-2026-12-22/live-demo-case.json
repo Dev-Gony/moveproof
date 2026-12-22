@@ -1,0 +1,1391 @@
+{
+ "id": "live-demo",
+ "created_at": "2026-12-22T15:37:10+09:00",
+ "updated_at": "2026-12-22T15:37:19+09:00",
+ "address": "12 Harbor Ave, Apt 3B, Oakland, CA 94607",
+ "jurisdiction": "US-CA",
+ "tenant_name": "",
+ "landlord_name": "Bayside Property Management",
+ "move_in_date": "2026-03-15",
+ "move_out_date": "2026-11-28",
+ "deposit_amount": 3200.0,
+ "currency": "USD",
+ "is_demo": true,
+ "media": {
+  "move_in": {
+   "kind": "video",
+   "filename": "movein_demo.mp4",
+   "sample_relpath": "videos/movein_demo.mp4",
+   "sha256": "65baba7f237fc7b8faa2b212a9de3bcdd3d77fa8bcead76b956b213f9d823fb2",
+   "bytes": 4300619,
+   "captured_date": "2026-03-15",
+   "synthetic": true,
+   "duration_sec": 60.0,
+   "fps": 12.0
+  },
+  "move_out": {
+   "kind": "video",
+   "filename": "moveout_demo.mp4",
+   "sample_relpath": "videos/moveout_demo.mp4",
+   "sha256": "0bf610800464d6208e9899a517d4e2590d06c05515d3f02b6dc00cef3e90bff1",
+   "bytes": 4461028,
+   "captured_date": "2026-11-28",
+   "synthetic": true,
+   "duration_sec": 60.0,
+   "fps": 12.0
+  }
+ },
+ "frames": {
+  "move_in": [
+   {
+    "index": 0,
+    "ts": 3.0,
+    "kind": "video",
+    "file": "mi_00_ts003.jpg",
+    "sha256": "2c4597fc0d92b0a4159eedc9501d556e539589dd19610f16e0db86917f041aa7",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 1,
+    "ts": 9.0,
+    "kind": "video",
+    "file": "mi_01_ts009.jpg",
+    "sha256": "e804928a58b86c7d2863d500b1eaa971ca4ee50e972ecb2360d9c78117ca1df5",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 2,
+    "ts": 15.0,
+    "kind": "video",
+    "file": "mi_02_ts015.jpg",
+    "sha256": "be7869739c390cc0cd600243fbbed99b06e2170e1674bdca388824660c5da7fa",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 3,
+    "ts": 21.0,
+    "kind": "video",
+    "file": "mi_03_ts021.jpg",
+    "sha256": "7c9bd5c0af1caccbb8bdbde8eea91f7027c3cee38453c4512361ba581686bee3",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 4,
+    "ts": 27.0,
+    "kind": "video",
+    "file": "mi_04_ts027.jpg",
+    "sha256": "7fbc0d03bb45f348dfffe84a5c7f57774f9b245a07d7f6a3429e5ecf97b0e8ae",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 5,
+    "ts": 33.0,
+    "kind": "video",
+    "file": "mi_05_ts033.jpg",
+    "sha256": "542da134ad24742b3f0e7ba1916964d2cee3f55190981fc7d5508820c05f184a",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 6,
+    "ts": 39.0,
+    "kind": "video",
+    "file": "mi_06_ts039.jpg",
+    "sha256": "9e6f82c39d85bc253b48335b28df9c650e3d7cb7099b558b1c64df5c94b6da7a",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 7,
+    "ts": 45.0,
+    "kind": "video",
+    "file": "mi_07_ts045.jpg",
+    "sha256": "2993284bb5c8192f1b47563aca989908ae55714e7299b016fe5193f9374914f2",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 8,
+    "ts": 51.0,
+    "kind": "video",
+    "file": "mi_08_ts051.jpg",
+    "sha256": "b49ecc8b03d6b21c94d3ff153208909f26fd5bff6e0dacbde5fb4beb6a2a7dc3",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 9,
+    "ts": 57.0,
+    "kind": "video",
+    "file": "mi_09_ts057.jpg",
+    "sha256": "c12dc1931ac0703eaed30a1af8bba9c49e124dcc58930fd56ed0a1e249e6f081",
+    "width": 768,
+    "height": 432
+   }
+  ],
+  "move_out": [
+   {
+    "index": 0,
+    "ts": 3.0,
+    "kind": "video",
+    "file": "mo_00_ts003.jpg",
+    "sha256": "d67c80e5889d5e7114b07c5f7efcf0172d9aac8bdaa98a068c79aaed10139d60",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 1,
+    "ts": 9.0,
+    "kind": "video",
+    "file": "mo_01_ts009.jpg",
+    "sha256": "fb19f047ee9875cef69b27cc2a0d0b35046bd00d29c48bdb535aa64d211c4da0",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 2,
+    "ts": 15.0,
+    "kind": "video",
+    "file": "mo_02_ts015.jpg",
+    "sha256": "582ee059a9bce6b6dc395c5baf69a54b5a0fbbc409e0bc78eeb68cf3a9103bb5",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 3,
+    "ts": 21.0,
+    "kind": "video",
+    "file": "mo_03_ts021.jpg",
+    "sha256": "6c0e7bc51d97218ff9e215b2e059a8ddcac8628d627d28053b2512358b6cf9a4",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 4,
+    "ts": 27.0,
+    "kind": "video",
+    "file": "mo_04_ts027.jpg",
+    "sha256": "cbd1ef0cd11075ce7e1b1a5bdbe51b43d16d0dd450f3ddae49e74de4d21af500",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 5,
+    "ts": 33.0,
+    "kind": "video",
+    "file": "mo_05_ts033.jpg",
+    "sha256": "664354f243ba445f96607297709e59ca512775a472d40ae5af64d8273c64d2d7",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 6,
+    "ts": 39.0,
+    "kind": "video",
+    "file": "mo_06_ts039.jpg",
+    "sha256": "749d068b1d921b84083a3cc74472f99a17a8f7417ef7535ce885fcb734e1f8e4",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 7,
+    "ts": 45.0,
+    "kind": "video",
+    "file": "mo_07_ts045.jpg",
+    "sha256": "b19134ed7cb133090ce04ed9e4ca1a0d202d5fb61258656ecc2113fc666d369d",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 8,
+    "ts": 51.0,
+    "kind": "video",
+    "file": "mo_08_ts051.jpg",
+    "sha256": "ad57a4e41850fbcf2f841c656c8a8040284c092136cf4f694fa1f1a65a7a71ce",
+    "width": 768,
+    "height": 432
+   },
+   {
+    "index": 9,
+    "ts": 57.0,
+    "kind": "video",
+    "file": "mo_09_ts057.jpg",
+    "sha256": "8d26697502755028b39b1725ce10b6ea8735482ca42e5f5d4e01e228bb05aa4c",
+    "width": 768,
+    "height": 432
+   }
+  ]
+ },
+ "ledgers": {
+  "move_in": {
+   "phase": "move_in",
+   "observations": [
+    {
+     "area": "Living Room",
+     "item": "Hardwood floor",
+     "state": "minor_wear",
+     "severity": 1,
+     "summary": "Light scuff marks visible on living room hardwood floor.",
+     "confidence": 0.9,
+     "reported_ts": 3.0,
+     "ts": 3.0,
+     "frame_index": 0,
+     "frame": "mi_00_ts003.jpg",
+     "kind": "video",
+     "id": "mi-01"
+    },
+    {
+     "area": "Living Room",
+     "item": "West wall",
+     "state": "defect",
+     "severity": 3,
+     "summary": "Damp patch approximately 30 cm with bubbling paint on west wall.",
+     "confidence": 0.9,
+     "reported_ts": 9.0,
+     "ts": 9.0,
+     "frame_index": 1,
+     "frame": "mi_01_ts009.jpg",
+     "kind": "video",
+     "id": "mi-02"
+    },
+    {
+     "area": "Kitchen",
+     "item": "Countertop",
+     "state": "defect",
+     "severity": 2,
+     "summary": "Chip approximately 12 cm on front edge of kitchen countertop.",
+     "confidence": 0.9,
+     "reported_ts": 15.0,
+     "ts": 15.0,
+     "frame_index": 2,
+     "frame": "mi_02_ts015.jpg",
+     "kind": "video",
+     "id": "mi-03"
+    },
+    {
+     "area": "Kitchen",
+     "item": "Oven door",
+     "state": "minor_wear",
+     "severity": 1,
+     "summary": "Fine scratch on oven door glass.",
+     "confidence": 0.9,
+     "reported_ts": 21.0,
+     "ts": 21.0,
+     "frame_index": 3,
+     "frame": "mi_03_ts021.jpg",
+     "kind": "video",
+     "id": "mi-04"
+    },
+    {
+     "area": "Bathroom",
+     "item": "Ceiling above shower",
+     "state": "defect",
+     "severity": 3,
+     "summary": "Mold patch approximately 20 cm on bathroom ceiling above shower.",
+     "confidence": 0.9,
+     "reported_ts": 27.0,
+     "ts": 27.0,
+     "frame_index": 4,
+     "frame": "mi_04_ts027.jpg",
+     "kind": "video",
+     "id": "mi-05"
+    },
+    {
+     "area": "Bathroom",
+     "item": "Bathtub",
+     "state": "defect",
+     "severity": 2,
+     "summary": "Small enamel chip on bathtub rim.",
+     "confidence": 0.9,
+     "reported_ts": 33.0,
+     "ts": 33.0,
+     "frame_index": 5,
+     "frame": "mi_05_ts033.jpg",
+     "kind": "video",
+     "id": "mi-06"
+    },
+    {
+     "area": "Bedroom",
+     "item": "Closet door",
+     "state": "minor_wear",
+     "severity": 1,
+     "summary": "Roller squeak on bedroom closet door.",
+     "confidence": 0.9,
+     "reported_ts": 39.0,
+     "ts": 39.0,
+     "frame_index": 6,
+     "frame": "mi_06_ts039.jpg",
+     "kind": "video",
+     "id": "mi-07"
+    },
+    {
+     "area": "Hallway",
+     "item": "Door frame trim",
+     "state": "defect",
+     "severity": 2,
+     "summary": "Dent on left trim of hallway door frame.",
+     "confidence": 0.9,
+     "reported_ts": 45.0,
+     "ts": 45.0,
+     "frame_index": 7,
+     "frame": "mi_07_ts045.jpg",
+     "kind": "video",
+     "id": "mi-08"
+    },
+    {
+     "area": "Bathroom",
+     "item": "Vanity mirror",
+     "state": "good",
+     "severity": 0,
+     "summary": "Bathroom vanity mirror appears intact with no visible damage.",
+     "confidence": 0.9,
+     "reported_ts": 51.0,
+     "ts": 51.0,
+     "frame_index": 8,
+     "frame": "mi_08_ts051.jpg",
+     "kind": "video",
+     "id": "mi-09"
+    },
+    {
+     "area": "Bedroom",
+     "item": "Window sill",
+     "state": "defect",
+     "severity": 1,
+     "summary": "Hairline crack visible in window sill grout.",
+     "confidence": 0.9,
+     "reported_ts": 57.0,
+     "ts": 57.0,
+     "frame_index": 9,
+     "frame": "mi_09_ts057.jpg",
+     "kind": "video",
+     "id": "mi-10"
+    }
+   ],
+   "provider": "nebius-token-factory",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "usage": {
+    "completion_tokens": 827,
+    "prompt_tokens": 4572,
+    "total_tokens": 5399,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 0,
+     "created_cache_tokens": 0,
+     "multimodal_tokens": {
+      "image": 3380
+     }
+    }
+   },
+   "finish_reason": "stop",
+   "structured_fallback": false,
+   "request_id": "chatcmpl-a03b950b388646c9,chatcmpl-b8e300cab6609303",
+   "duration_ms": 4463,
+   "analyzed_at": "2026-12-22T15:37:15+09:00"
+  },
+  "move_out": {
+   "phase": "move_out",
+   "observations": [
+    {
+     "area": "Living Room",
+     "item": "Hardwood floor",
+     "state": "damaged",
+     "severity": 3,
+     "summary": "New gouge approximately 40 cm long on hardwood floor.",
+     "confidence": 0.9,
+     "reported_ts": 3.0,
+     "ts": 3.0,
+     "frame_index": 0,
+     "frame": "mo_00_ts003.jpg",
+     "kind": "video",
+     "id": "mo-01"
+    },
+    {
+     "area": "Living Room",
+     "item": "West wall",
+     "state": "defect",
+     "severity": 3,
+     "summary": "Damp patch approximately 30 cm with bubbling paint on west wall.",
+     "confidence": 0.9,
+     "reported_ts": 9.0,
+     "ts": 9.0,
+     "frame_index": 1,
+     "frame": "mo_01_ts009.jpg",
+     "kind": "video",
+     "id": "mo-02"
+    },
+    {
+     "area": "Kitchen",
+     "item": "Countertop",
+     "state": "defect",
+     "severity": 2,
+     "summary": "Chip approximately 12 cm on front edge of countertop.",
+     "confidence": 0.9,
+     "reported_ts": 15.0,
+     "ts": 15.0,
+     "frame_index": 2,
+     "frame": "mo_02_ts015.jpg",
+     "kind": "video",
+     "id": "mo-03"
+    },
+    {
+     "area": "Kitchen",
+     "item": "Oven door",
+     "state": "minor_wear",
+     "severity": 1,
+     "summary": "Fine scratch on oven door glass.",
+     "confidence": 0.8,
+     "reported_ts": 21.0,
+     "ts": 21.0,
+     "frame_index": 3,
+     "frame": "mo_03_ts021.jpg",
+     "kind": "video",
+     "id": "mo-04"
+    },
+    {
+     "area": "Bathroom",
+     "item": "Ceiling above shower",
+     "state": "defect",
+     "severity": 3,
+     "summary": "Mold patch approximately 20 cm on ceiling above shower.",
+     "confidence": 0.9,
+     "reported_ts": 27.0,
+     "ts": 27.0,
+     "frame_index": 4,
+     "frame": "mo_04_ts027.jpg",
+     "kind": "video",
+     "id": "mo-05"
+    },
+    {
+     "area": "Bathroom",
+     "item": "Bathtub",
+     "state": "defect",
+     "severity": 2,
+     "summary": "Small enamel chip on bathtub rim.",
+     "confidence": 0.9,
+     "reported_ts": 33.0,
+     "ts": 33.0,
+     "frame_index": 5,
+     "frame": "mo_05_ts033.jpg",
+     "kind": "video",
+     "id": "mo-06"
+    },
+    {
+     "area": "Bedroom",
+     "item": "Closet door",
+     "state": "minor_wear",
+     "severity": 2,
+     "summary": "Roller squeak and loose track screw on closet door.",
+     "confidence": 0.8,
+     "reported_ts": 39.0,
+     "ts": 39.0,
+     "frame_index": 6,
+     "frame": "mo_06_ts039.jpg",
+     "kind": "video",
+     "id": "mo-07"
+    },
+    {
+     "area": "Hallway",
+     "item": "Door frame trim",
+     "state": "defect",
+     "severity": 2,
+     "summary": "Dent on left trim of hallway door frame.",
+     "confidence": 0.9,
+     "reported_ts": 45.0,
+     "ts": 45.0,
+     "frame_index": 7,
+     "frame": "mo_07_ts045.jpg",
+     "kind": "video",
+     "id": "mo-08"
+    },
+    {
+     "area": "Bathroom",
+     "item": "Vanity mirror",
+     "state": "damaged",
+     "severity": 3,
+     "summary": "Crack radiating from lower-right corner of bathroom vanity mirror.",
+     "confidence": 0.95,
+     "reported_ts": 51.0,
+     "ts": 51.0,
+     "frame_index": 8,
+     "frame": "mo_08_ts051.jpg",
+     "kind": "video",
+     "id": "mo-09"
+    },
+    {
+     "area": "Bedroom",
+     "item": "Window sill",
+     "state": "defect",
+     "severity": 1,
+     "summary": "Hairline crack in window sill grout.",
+     "confidence": 0.9,
+     "reported_ts": 57.0,
+     "ts": 57.0,
+     "frame_index": 9,
+     "frame": "mo_09_ts057.jpg",
+     "kind": "video",
+     "id": "mo-10"
+    }
+   ],
+   "provider": "nebius-token-factory",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "usage": {
+    "completion_tokens": 829,
+    "prompt_tokens": 4576,
+    "total_tokens": 5405,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 0,
+     "created_cache_tokens": 0,
+     "multimodal_tokens": {
+      "image": 3380
+     }
+    }
+   },
+   "finish_reason": "stop",
+   "structured_fallback": false,
+   "request_id": "chatcmpl-8ed6dd828fa3e220,chatcmpl-9e140c48c711a50d",
+   "duration_ms": 4277,
+   "analyzed_at": "2026-12-22T15:37:19+09:00"
+  }
+ },
+ "findings": [
+  {
+   "area": "Bathroom",
+   "item": "Vanity mirror",
+   "classification": "tenant_damage",
+   "rationale": "Move-in (00:51.0) recorded this item as good. Move-out (00:51.0) shows damaged (severity 3): \"Crack radiating from lower-right corner of bathroom vanity mirror\". This is new damage during the tenancy.",
+   "move_in": {
+    "id": "mi-09",
+    "state": "good",
+    "severity": 0,
+    "ts": 51.0,
+    "ts_label": "00:51.0",
+    "frame": "mi_08_ts051.jpg",
+    "summary": "Bathroom vanity mirror appears intact with no visible damage.",
+    "confidence": 0.9,
+    "kind": "video"
+   },
+   "move_out": {
+    "id": "mo-09",
+    "state": "damaged",
+    "severity": 3,
+    "ts": 51.0,
+    "ts_label": "00:51.0",
+    "frame": "mo_08_ts051.jpg",
+    "summary": "Crack radiating from lower-right corner of bathroom vanity mirror.",
+    "confidence": 0.95,
+    "kind": "video"
+   },
+   "confidence": 0.9,
+   "id": "f-01"
+  },
+  {
+   "area": "Living Room",
+   "item": "Hardwood floor",
+   "classification": "aggravated",
+   "rationale": "Move-in (00:03.0) documented existing minor wear (severity 1): \"Light scuff marks visible on living room hardwood floor\". Move-out (00:03.0) records damage (severity 3): \"New gouge approximately 40 cm long on hardwood floor\". This is damage beyond the documented baseline: the pre-existing wear is not chargeable, only the new damage is.",
+   "move_in": {
+    "id": "mi-01",
+    "state": "minor_wear",
+    "severity": 1,
+    "ts": 3.0,
+    "ts_label": "00:03.0",
+    "frame": "mi_00_ts003.jpg",
+    "summary": "Light scuff marks visible on living room hardwood floor.",
+    "confidence": 0.9,
+    "kind": "video"
+   },
+   "move_out": {
+    "id": "mo-01",
+    "state": "damaged",
+    "severity": 3,
+    "ts": 3.0,
+    "ts_label": "00:03.0",
+    "frame": "mo_00_ts003.jpg",
+    "summary": "New gouge approximately 40 cm long on hardwood floor.",
+    "confidence": 0.9,
+    "kind": "video"
+   },
+   "confidence": 0.9,
+   "id": "f-02"
+  },
+  {
+   "area": "Bathroom",
+   "item": "Bathtub",
+   "classification": "pre_existing",
+   "rationale": "Already documented at move-in (00:33.0, defect, severity 2): \"Small enamel chip on bathtub rim\". Move-out (00:33.0) records defect severity 2 — unchanged within tolerance. Preexisting conditions are not chargeable to the tenant.",
+   "move_in": {
+    "id": "mi-06",
+    "state": "defect",
+    "severity": 2,
+    "ts": 33.0,
+    "ts_label": "00:33.0",
+    "frame": "mi_05_ts033.jpg",
+    "summary": "Small enamel chip on bathtub rim.",
+    "confidence": 0.9,
+    "kind": "video"
+   },
+   "move_out": {
+    "id": "mo-06",
+    "state": "defect",
+    "severity": 2,
+    "ts": 33.0,
+    "ts_label": "00:33.0",
+    "frame": "mo_05_ts033.jpg",
+    "summary": "Small enamel chip on bathtub rim.",
+    "confidence": 0.9,
+    "kind": "video"
+   },
+   "confidence": 0.9,
+   "id": "f-03"
+  },
+  {
+   "area": "Bathroom",
+   "item": "Ceiling above shower",
+   "classification": "pre_existing",
+   "rationale": "Already documented at move-in (00:27.0, defect, severity 3): \"Mold patch approximately 20 cm on bathroom ceiling above shower\". Move-out (00:27.0) records defect severity 3 — unchanged within tolerance. Preexisting conditions are not chargeable to the tenant.",
+   "move_in": {
+    "id": "mi-05",
+    "state": "defect",
+    "severity": 3,
+    "ts": 27.0,
+    "ts_label": "00:27.0",
+    "frame": "mi_04_ts027.jpg",
+    "summary": "Mold patch approximately 20 cm on bathroom ceiling above shower.",
+    "confidence": 0.9,
+    "kind": "video"
+   },
+   "move_out": {
+    "id": "mo-05",
+    "state": "defect",
+    "severity": 3,
+    "ts": 27.0,
+    "ts_label": "00:27.0",
+    "frame": "mo_04_ts027.jpg",
+    "summary": "Mold patch approximately 20 cm on ceiling above shower.",
+    "confidence": 0.9,
+    "kind": "video"
+   },
+   "confidence": 0.9,
+   "id": "f-04"
+  },
+  {
+   "area": "Bedroom",
+   "item": "Window sill",
+   "classification": "pre_existing",
+   "rationale": "Already documented at move-in (00:57.0, defect, severity 1): \"Hairline crack visible in window sill grout\". Move-out (00:57.0) records defect severity 1 — unchanged within tolerance. Preexisting conditions are not chargeable to the tenant.",
+   "move_in": {
+    "id": "mi-10",
+    "state": "defect",
+    "severity": 1,
+    "ts": 57.0,
+    "ts_label": "00:57.0",
+    "frame": "mi_09_ts057.jpg",
+    "summary": "Hairline crack visible in window sill grout.",
+    "confidence": 0.9,
+    "kind": "video"
+   },
+   "move_out": {
+    "id": "mo-10",
+    "state": "defect",
+    "severity": 1,
+    "ts": 57.0,
+    "ts_label": "00:57.0",
+    "frame": "mo_09_ts057.jpg",
+    "summary": "Hairline crack in window sill grout.",
+    "confidence": 0.9,
+    "kind": "video"
+   },
+   "confidence": 0.9,
+   "id": "f-05"
+  },
+  {
+   "area": "Hallway",
+   "item": "Door frame trim",
+   "classification": "pre_existing",
+   "rationale": "Already documented at move-in (00:45.0, defect, severity 2): \"Dent on left trim of hallway door frame\". Move-out (00:45.0) records defect severity 2 — unchanged within tolerance. Preexisting conditions are not chargeable to the tenant.",
+   "move_in": {
+    "id": "mi-08",
+    "state": "defect",
+    "severity": 2,
+    "ts": 45.0,
+    "ts_label": "00:45.0",
+    "frame": "mi_07_ts045.jpg",
+    "summary": "Dent on left trim of hallway door frame.",
+    "confidence": 0.9,
+    "kind": "video"
+   },
+   "move_out": {
+    "id": "mo-08",
+    "state": "defect",
+    "severity": 2,
+    "ts": 45.0,
+    "ts_label": "00:45.0",
+    "frame": "mo_07_ts045.jpg",
+    "summary": "Dent on left trim of hallway door frame.",
+    "confidence": 0.9,
+    "kind": "video"
+   },
+   "confidence": 0.9,
+   "id": "f-06"
+  },
+  {
+   "area": "Kitchen",
+   "item": "Countertop",
+   "classification": "pre_existing",
+   "rationale": "Already documented at move-in (00:15.0, defect, severity 2): \"Chip approximately 12 cm on front edge of kitchen countertop\". Move-out (00:15.0) records defect severity 2 — unchanged within tolerance. Preexisting conditions are not chargeable to the tenant.",
+   "move_in": {
+    "id": "mi-03",
+    "state": "defect",
+    "severity": 2,
+    "ts": 15.0,
+    "ts_label": "00:15.0",
+    "frame": "mi_02_ts015.jpg",
+    "summary": "Chip approximately 12 cm on front edge of kitchen countertop.",
+    "confidence": 0.9,
+    "kind": "video"
+   },
+   "move_out": {
+    "id": "mo-03",
+    "state": "defect",
+    "severity": 2,
+    "ts": 15.0,
+    "ts_label": "00:15.0",
+    "frame": "mo_02_ts015.jpg",
+    "summary": "Chip approximately 12 cm on front edge of countertop.",
+    "confidence": 0.9,
+    "kind": "video"
+   },
+   "confidence": 0.9,
+   "id": "f-07"
+  },
+  {
+   "area": "Living Room",
+   "item": "West wall",
+   "classification": "pre_existing",
+   "rationale": "Already documented at move-in (00:09.0, defect, severity 3): \"Damp patch approximately 30 cm with bubbling paint on west wall\". Move-out (00:09.0) records defect severity 3 — unchanged within tolerance. Preexisting conditions are not chargeable to the tenant.",
+   "move_in": {
+    "id": "mi-02",
+    "state": "defect",
+    "severity": 3,
+    "ts": 9.0,
+    "ts_label": "00:09.0",
+    "frame": "mi_01_ts009.jpg",
+    "summary": "Damp patch approximately 30 cm with bubbling paint on west wall.",
+    "confidence": 0.9,
+    "kind": "video"
+   },
+   "move_out": {
+    "id": "mo-02",
+    "state": "defect",
+    "severity": 3,
+    "ts": 9.0,
+    "ts_label": "00:09.0",
+    "frame": "mo_01_ts009.jpg",
+    "summary": "Damp patch approximately 30 cm with bubbling paint on west wall.",
+    "confidence": 0.9,
+    "kind": "video"
+   },
+   "confidence": 0.9,
+   "id": "f-08"
+  },
+  {
+   "area": "Bedroom",
+   "item": "Closet door",
+   "classification": "normal_wear",
+   "rationale": "Move-in (00:39.0) already noted minor wear (severity 1): \"Roller squeak on bedroom closet door\". Move-out (00:39.0) shows minor_wear severity 2 — only ordinary wear and tear in the direction expected from normal use.",
+   "move_in": {
+    "id": "mi-07",
+    "state": "minor_wear",
+    "severity": 1,
+    "ts": 39.0,
+    "ts_label": "00:39.0",
+    "frame": "mi_06_ts039.jpg",
+    "summary": "Roller squeak on bedroom closet door.",
+    "confidence": 0.9,
+    "kind": "video"
+   },
+   "move_out": {
+    "id": "mo-07",
+    "state": "minor_wear",
+    "severity": 2,
+    "ts": 39.0,
+    "ts_label": "00:39.0",
+    "frame": "mo_06_ts039.jpg",
+    "summary": "Roller squeak and loose track screw on closet door.",
+    "confidence": 0.8,
+    "kind": "video"
+   },
+   "confidence": 0.8,
+   "id": "f-09"
+  },
+  {
+   "area": "Kitchen",
+   "item": "Oven door",
+   "classification": "normal_wear",
+   "rationale": "Move-in (00:21.0) already noted minor wear (severity 1): \"Fine scratch on oven door glass\". Move-out (00:21.0) shows minor_wear severity 1 — only ordinary wear and tear in the direction expected from normal use.",
+   "move_in": {
+    "id": "mi-04",
+    "state": "minor_wear",
+    "severity": 1,
+    "ts": 21.0,
+    "ts_label": "00:21.0",
+    "frame": "mi_03_ts021.jpg",
+    "summary": "Fine scratch on oven door glass.",
+    "confidence": 0.9,
+    "kind": "video"
+   },
+   "move_out": {
+    "id": "mo-04",
+    "state": "minor_wear",
+    "severity": 1,
+    "ts": 21.0,
+    "ts_label": "00:21.0",
+    "frame": "mo_03_ts021.jpg",
+    "summary": "Fine scratch on oven door glass.",
+    "confidence": 0.8,
+    "kind": "video"
+   },
+   "confidence": 0.8,
+   "id": "f-10"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c-01",
+   "label": "Wall repaint - living room moisture stain",
+   "amount": 650.0,
+   "area_hint": "living room"
+  },
+  {
+   "id": "c-02",
+   "label": "Hardwood floor full replacement - scratches and gouge",
+   "amount": 1400.0,
+   "area_hint": "living room"
+  },
+  {
+   "id": "c-03",
+   "label": "Bathroom mold remediation",
+   "amount": 400.0,
+   "area_hint": "bathroom"
+  },
+  {
+   "id": "c-04",
+   "label": "Bathroom vanity mirror replacement",
+   "amount": 300.0,
+   "area_hint": "bathroom"
+  },
+  {
+   "id": "c-05",
+   "label": "Closet door repair - rollers off track",
+   "amount": 220.0,
+   "area_hint": "bedroom"
+  }
+ ],
+ "claim_results": {
+  "results": [
+   {
+    "claim_id": "c-01",
+    "label": "Wall repaint - living room moisture stain",
+    "amount": 650.0,
+    "verdict": "disputed",
+    "verdict_label": "DISPUTED",
+    "classification": "pre_existing",
+    "classification_label": "PRE-EXISTING",
+    "finding_id": "f-08",
+    "area": "Living Room",
+    "item": "West wall",
+    "rationale": "Already documented at move-in (00:09.0, defect, severity 3): \"Damp patch approximately 30 cm with bubbling paint on west wall\". Move-out (00:09.0) records defect severity 3 — unchanged within tolerance. Preexisting conditions are not chargeable to the tenant.",
+    "response": "Disputed — pre-existing condition. The same condition was already recorded at move-in (00:09.0): \"Damp patch approximately 30 cm with bubbling paint on west wall\". Move-out (00:09.0) shows it unchanged (\"Damp patch approximately 30 cm with bubbling paint on west wall\"). Preexisting conditions are not chargeable to the tenant.",
+    "recommended_amount": 0.0,
+    "evidence": {
+     "move_in": {
+      "id": "mi-02",
+      "state": "defect",
+      "severity": 3,
+      "ts": 9.0,
+      "ts_label": "00:09.0",
+      "frame": "mi_01_ts009.jpg",
+      "summary": "Damp patch approximately 30 cm with bubbling paint on west wall.",
+      "confidence": 0.9,
+      "kind": "video"
+     },
+     "move_out": {
+      "id": "mo-02",
+      "state": "defect",
+      "severity": 3,
+      "ts": 9.0,
+      "ts_label": "00:09.0",
+      "frame": "mo_01_ts009.jpg",
+      "summary": "Damp patch approximately 30 cm with bubbling paint on west wall.",
+      "confidence": 0.9,
+      "kind": "video"
+     }
+    }
+   },
+   {
+    "claim_id": "c-02",
+    "label": "Hardwood floor full replacement - scratches and gouge",
+    "amount": 1400.0,
+    "verdict": "negotiate",
+    "verdict_label": "NEGOTIATE",
+    "classification": "aggravated",
+    "classification_label": "NEW DAMAGE BEYOND BASELINE",
+    "finding_id": "f-02",
+    "area": "Living Room",
+    "item": "Hardwood floor",
+    "rationale": "Move-in (00:03.0) documented existing minor wear (severity 1): \"Light scuff marks visible on living room hardwood floor\". Move-out (00:03.0) records damage (severity 3): \"New gouge approximately 40 cm long on hardwood floor\". This is damage beyond the documented baseline: the pre-existing wear is not chargeable, only the new damage is.",
+    "response": "Partially supported — request an itemized invoice. Move-in (00:03.0) already documented: \"Light scuff marks visible on living room hardwood floor\". Move-out (00:03.0) records additional damage: \"New gouge approximately 40 cm long on hardwood floor\". Only the cost attributable to the new damage is chargeable; the pre-existing condition and its share of any replacement must be excluded.",
+    "recommended_amount": null,
+    "evidence": {
+     "move_in": {
+      "id": "mi-01",
+      "state": "minor_wear",
+      "severity": 1,
+      "ts": 3.0,
+      "ts_label": "00:03.0",
+      "frame": "mi_00_ts003.jpg",
+      "summary": "Light scuff marks visible on living room hardwood floor.",
+      "confidence": 0.9,
+      "kind": "video"
+     },
+     "move_out": {
+      "id": "mo-01",
+      "state": "damaged",
+      "severity": 3,
+      "ts": 3.0,
+      "ts_label": "00:03.0",
+      "frame": "mo_00_ts003.jpg",
+      "summary": "New gouge approximately 40 cm long on hardwood floor.",
+      "confidence": 0.9,
+      "kind": "video"
+     }
+    }
+   },
+   {
+    "claim_id": "c-03",
+    "label": "Bathroom mold remediation",
+    "amount": 400.0,
+    "verdict": "disputed",
+    "verdict_label": "DISPUTED",
+    "classification": "pre_existing",
+    "classification_label": "PRE-EXISTING",
+    "finding_id": "f-04",
+    "area": "Bathroom",
+    "item": "Ceiling above shower",
+    "rationale": "Already documented at move-in (00:27.0, defect, severity 3): \"Mold patch approximately 20 cm on bathroom ceiling above shower\". Move-out (00:27.0) records defect severity 3 — unchanged within tolerance. Preexisting conditions are not chargeable to the tenant.",
+    "response": "Disputed — pre-existing condition. The same condition was already recorded at move-in (00:27.0): \"Mold patch approximately 20 cm on bathroom ceiling above shower\". Move-out (00:27.0) shows it unchanged (\"Mold patch approximately 20 cm on ceiling above shower\"). Preexisting conditions are not chargeable to the tenant.",
+    "recommended_amount": 0.0,
+    "evidence": {
+     "move_in": {
+      "id": "mi-05",
+      "state": "defect",
+      "severity": 3,
+      "ts": 27.0,
+      "ts_label": "00:27.0",
+      "frame": "mi_04_ts027.jpg",
+      "summary": "Mold patch approximately 20 cm on bathroom ceiling above shower.",
+      "confidence": 0.9,
+      "kind": "video"
+     },
+     "move_out": {
+      "id": "mo-05",
+      "state": "defect",
+      "severity": 3,
+      "ts": 27.0,
+      "ts_label": "00:27.0",
+      "frame": "mo_04_ts027.jpg",
+      "summary": "Mold patch approximately 20 cm on ceiling above shower.",
+      "confidence": 0.9,
+      "kind": "video"
+     }
+    }
+   },
+   {
+    "claim_id": "c-04",
+    "label": "Bathroom vanity mirror replacement",
+    "amount": 300.0,
+    "verdict": "supported",
+    "verdict_label": "UPHELD",
+    "classification": "tenant_damage",
+    "classification_label": "NEW DAMAGE",
+    "finding_id": "f-01",
+    "area": "Bathroom",
+    "item": "Vanity mirror",
+    "rationale": "Move-in (00:51.0) recorded this item as good. Move-out (00:51.0) shows damaged (severity 3): \"Crack radiating from lower-right corner of bathroom vanity mirror\". This is new damage during the tenancy.",
+    "response": "Supported. Move-in (00:51.0) recorded this item as good with no damage, while move-out (00:51.0) records damaged: \"Crack radiating from lower-right corner of bathroom vanity mirror\". This is new damage during the tenancy; an itemized invoice is still required.",
+    "recommended_amount": 300.0,
+    "evidence": {
+     "move_in": {
+      "id": "mi-09",
+      "state": "good",
+      "severity": 0,
+      "ts": 51.0,
+      "ts_label": "00:51.0",
+      "frame": "mi_08_ts051.jpg",
+      "summary": "Bathroom vanity mirror appears intact with no visible damage.",
+      "confidence": 0.9,
+      "kind": "video"
+     },
+     "move_out": {
+      "id": "mo-09",
+      "state": "damaged",
+      "severity": 3,
+      "ts": 51.0,
+      "ts_label": "00:51.0",
+      "frame": "mo_08_ts051.jpg",
+      "summary": "Crack radiating from lower-right corner of bathroom vanity mirror.",
+      "confidence": 0.95,
+      "kind": "video"
+     }
+    }
+   },
+   {
+    "claim_id": "c-05",
+    "label": "Closet door repair - rollers off track",
+    "amount": 220.0,
+    "verdict": "disputed",
+    "verdict_label": "DISPUTED",
+    "classification": "normal_wear",
+    "classification_label": "ORDINARY WEAR & TEAR",
+    "finding_id": "f-09",
+    "area": "Bedroom",
+    "item": "Closet door",
+    "rationale": "Move-in (00:39.0) already noted minor wear (severity 1): \"Roller squeak on bedroom closet door\". Move-out (00:39.0) shows minor_wear severity 2 — only ordinary wear and tear in the direction expected from normal use.",
+    "response": "Disputed — ordinary wear and tear. Move-in (00:39.0) already recorded: \"Roller squeak on bedroom closet door\". Move-out (00:39.0) shows only minor further aging (\"Roller squeak and loose track screw on closet door\"), which is ordinary wear and tear, not tenant damage.",
+    "recommended_amount": 0.0,
+    "evidence": {
+     "move_in": {
+      "id": "mi-07",
+      "state": "minor_wear",
+      "severity": 1,
+      "ts": 39.0,
+      "ts_label": "00:39.0",
+      "frame": "mi_06_ts039.jpg",
+      "summary": "Roller squeak on bedroom closet door.",
+      "confidence": 0.9,
+      "kind": "video"
+     },
+     "move_out": {
+      "id": "mo-07",
+      "state": "minor_wear",
+      "severity": 2,
+      "ts": 39.0,
+      "ts_label": "00:39.0",
+      "frame": "mo_06_ts039.jpg",
+      "summary": "Roller squeak and loose track screw on closet door.",
+      "confidence": 0.8,
+      "kind": "video"
+     }
+    }
+   }
+  ],
+  "totals": {
+   "claimed": 2970.0,
+   "supported": 300.0,
+   "disputed": 1270.0,
+   "review": 1400.0
+  },
+  "counts": {
+   "supported": 1,
+   "disputed": 3,
+   "negotiate": 1,
+   "review": 0,
+   "no_evidence": 0
+  },
+  "currency": "USD",
+  "evaluated_at": null
+ },
+ "rules": {
+  "jurisdiction": "US-CA",
+  "name": "California, USA",
+  "summary": "Cal. Civ. Code § 1950.5: after the tenant vacates, the landlord must return the security deposit or furnish a written, itemized statement of deductions (with copies of invoices, receipts, or bills) no later than 21 calendar days after the tenant has vacated. The landlord may not claim for defective conditions that preexisted the tenancy or for ordinary wear and tear, whether it preexisted or occurred during the tenancy; deductions are limited to amounts reasonably necessary to restore the unit to its condition at the inception of the tenancy, exclusive of ordinary wear and tear.",
+  "deadline_days": 21,
+  "deadline_text": "no later than 21 calendar days after the tenant has vacated (Cal. Civ. Code § 1950.5)",
+  "source_title": "California Civil Code § 1950.5 (leginfo.legislature.ca.gov)",
+  "source_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5",
+  "key_points": [
+   "Itemized statement and supporting receipts/invoices required",
+   "No claim for pre-existing defective conditions or ordinary wear and tear",
+   "Deductions limited to restoring the unit to its move-in condition"
+  ],
+  "provider": "bundled-kb",
+  "live_results": [],
+  "live_query": null,
+  "note": "Bundled reference only — verify against the current law. Not legal advice."
+ },
+ "letter": {
+  "markdown": "# Response to Proposed Security Deposit Deductions\n\n**Date:** 2026-12-22  \n**From (tenant):** [Tenant name]  \n**To (landlord / property manager):** Bayside Property Management  \n**Property:** 12 Harbor Ave, Apt 3B, Oakland, CA 94607  \n**Tenancy:** move-in 2026-03-15 · move-out 2026-11-28 · deposit held $3,200.00  \n\nDear Bayside Property Management,\n\nI am writing about the deductions you proposed from my security deposit for the property above. I recorded a walkthrough of the unit when I moved in (2026-03-15) and again when I moved out (2026-11-28). I compared the two recordings using MoveProof, which pairs each observation from the two recordings and applies fixed, published comparison rules to them. Each point below cites the timestamp in the recordings where the condition is visible.\n\n## 1. Summary\n\n| Item | Amount |\n|---|---:|\n| Deductions proposed | $2,970.00 |\n| Not contested (supported by the recordings) | $300.00 |\n| Disputed (pre-existing or ordinary wear and tear) | $1,270.00 |\n| To be itemized / negotiated | $1,400.00 |\n\n## 2. Response to each proposed deduction\n\n### 2.1 Wall repaint - living room moisture stain — $650.00 — **DISPUTED**\n\n- Matched evidence row: **Living Room — West wall** (PRE-EXISTING)\n- Move-in recording: 00:09.0 — defect (severity 3): \"Damp patch approximately 30 cm with bubbling paint on west wall.\"\n- Move-out recording: 00:09.0 — defect (severity 3): \"Damp patch approximately 30 cm with bubbling paint on west wall.\"\n- Response: Disputed — pre-existing condition. The same condition was already recorded at move-in (00:09.0): \"Damp patch approximately 30 cm with bubbling paint on west wall\". Move-out (00:09.0) shows it unchanged (\"Damp patch approximately 30 cm with bubbling paint on west wall\"). Preexisting conditions are not chargeable to the tenant.\n- Amount supported by this evidence: $0.00 of $650.00\n\n### 2.2 Hardwood floor full replacement - scratches and gouge — $1,400.00 — **NEGOTIATE**\n\n- Matched evidence row: **Living Room — Hardwood floor** (NEW DAMAGE BEYOND BASELINE)\n- Move-in recording: 00:03.0 — minor_wear (severity 1): \"Light scuff marks visible on living room hardwood floor.\"\n- Move-out recording: 00:03.0 — damaged (severity 3): \"New gouge approximately 40 cm long on hardwood floor.\"\n- Response: Partially supported — request an itemized invoice. Move-in (00:03.0) already documented: \"Light scuff marks visible on living room hardwood floor\". Move-out (00:03.0) records additional damage: \"New gouge approximately 40 cm long on hardwood floor\". Only the cost attributable to the new damage is chargeable; the pre-existing condition and its share of any replacement must be excluded.\n- Amount supported by this evidence: to be substantiated by an itemized invoice\n\n### 2.3 Bathroom mold remediation — $400.00 — **DISPUTED**\n\n- Matched evidence row: **Bathroom — Ceiling above shower** (PRE-EXISTING)\n- Move-in recording: 00:27.0 — defect (severity 3): \"Mold patch approximately 20 cm on bathroom ceiling above shower.\"\n- Move-out recording: 00:27.0 — defect (severity 3): \"Mold patch approximately 20 cm on ceiling above shower.\"\n- Response: Disputed — pre-existing condition. The same condition was already recorded at move-in (00:27.0): \"Mold patch approximately 20 cm on bathroom ceiling above shower\". Move-out (00:27.0) shows it unchanged (\"Mold patch approximately 20 cm on ceiling above shower\"). Preexisting conditions are not chargeable to the tenant.\n- Amount supported by this evidence: $0.00 of $400.00\n\n### 2.4 Bathroom vanity mirror replacement — $300.00 — **UPHELD**\n\n- Matched evidence row: **Bathroom — Vanity mirror** (NEW DAMAGE)\n- Move-in recording: 00:51.0 — good (severity 0): \"Bathroom vanity mirror appears intact with no visible damage.\"\n- Move-out recording: 00:51.0 — damaged (severity 3): \"Crack radiating from lower-right corner of bathroom vanity mirror.\"\n- Response: Supported. Move-in (00:51.0) recorded this item as good with no damage, while move-out (00:51.0) records damaged: \"Crack radiating from lower-right corner of bathroom vanity mirror\". This is new damage during the tenancy; an itemized invoice is still required.\n- Amount supported by this evidence: $300.00 of $300.00\n\n### 2.5 Closet door repair - rollers off track — $220.00 — **DISPUTED**\n\n- Matched evidence row: **Bedroom — Closet door** (ORDINARY WEAR & TEAR)\n- Move-in recording: 00:39.0 — minor_wear (severity 1): \"Roller squeak on bedroom closet door.\"\n- Move-out recording: 00:39.0 — minor_wear (severity 2): \"Roller squeak and loose track screw on closet door.\"\n- Response: Disputed — ordinary wear and tear. Move-in (00:39.0) already recorded: \"Roller squeak on bedroom closet door\". Move-out (00:39.0) shows only minor further aging (\"Roller squeak and loose track screw on closet door\"), which is ordinary wear and tear, not tenant damage.\n- Amount supported by this evidence: $0.00 of $220.00\n\n## 3. Conditions already documented at move-in that are not chargeable to me\n\n- **Living Room — Hardwood floor** (pre-existing condition, later worsened; move-in 00:03.0): Light scuff marks visible on living room hardwood floor.\n- **Bathroom — Bathtub** (pre-existing; move-in 00:33.0): Small enamel chip on bathtub rim.\n- **Bathroom — Ceiling above shower** (pre-existing; move-in 00:27.0): Mold patch approximately 20 cm on bathroom ceiling above shower.\n- **Bedroom — Window sill** (pre-existing; move-in 00:57.0): Hairline crack visible in window sill grout.\n- **Hallway — Door frame trim** (pre-existing; move-in 00:45.0): Dent on left trim of hallway door frame.\n- **Kitchen — Countertop** (pre-existing; move-in 00:15.0): Chip approximately 12 cm on front edge of kitchen countertop.\n- **Living Room — West wall** (pre-existing; move-in 00:09.0): Damp patch approximately 30 cm with bubbling paint on west wall.\n- **Bedroom — Closet door** (ordinary wear and tear; move-in 00:39.0): Roller squeak on bedroom closet door.\n- **Kitchen — Oven door** (ordinary wear and tear; move-in 00:21.0): Fine scratch on oven door glass.\n\n## 4. Deposit-return reference (California, USA)\n\nCal. Civ. Code § 1950.5: after the tenant vacates, the landlord must return the security deposit or furnish a written, itemized statement of deductions (with copies of invoices, receipts, or bills) no later than 21 calendar days after the tenant has vacated. The landlord may not claim for defective conditions that preexisted the tenancy or for ordinary wear and tear, whether it preexisted or occurred during the tenancy; deductions are limited to amounts reasonably necessary to restore the unit to its condition at the inception of the tenancy, exclusive of ordinary wear and tear.\n\nReference: California Civil Code § 1950.5 (leginfo.legislature.ca.gov) https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5\n\nThis reference is general information, not legal advice; confirm the current rules for your jurisdiction.\n\n## 5. What I request\n\n1. Remove the disputed deductions totalling $1,270.00 — they relate to conditions that were already documented at move-in or to ordinary wear and tear.\n2. Provide itemized invoices or receipts for the $1,400.00 that remains in dispute or needs substantiation, limited to damage attributable to the tenancy and excluding the documented pre-existing condition.\n3. Return the undisputed balance to me within the time required by the rule cited in section 4 (no later than 21 calendar days after the tenant has vacated (Cal. Civ. Code § 1950.5)), together with the itemized statement.\n\nSincerely,\n\n[Tenant name]\n\n---\n\n## Appendix A — Evidence manifest\n\n- **move_in** — movein_demo.mp4 · 4,300,619 bytes · SHA-256 `65baba7f237fc7b8faa2b212a9de3bcdd3d77fa8bcead76b956b213f9d823fb2` · captured 2026-03-15\n  - frames analyzed: 00:03.0, 00:09.0, 00:15.0, 00:21.0, 00:27.0, 00:33.0, 00:39.0, 00:45.0, 00:51.0, 00:57.0\n- **move_out** — moveout_demo.mp4 · 4,461,028 bytes · SHA-256 `0bf610800464d6208e9899a517d4e2590d06c05515d3f02b6dc00cef3e90bff1` · captured 2026-11-28\n  - frames analyzed: 00:03.0, 00:09.0, 00:15.0, 00:21.0, 00:27.0, 00:33.0, 00:39.0, 00:45.0, 00:51.0, 00:57.0\n\n- Analysis: nvidia/Nemotron-3.5-Super-VL · mode: nebius-token-factory · pipeline moveproof-0.1.0 · prompt condition-ledger-v1\n- Manifest generated: 2026-12-22T15:37:19+09:00\n\n*Generated by MoveProof 0.1.0 — decision support built from the tenant's own walkthrough recordings; not legal advice. The recordings and this report should be kept as evidence.*\n",
+  "generated_at": "2026-12-22T15:37:19+09:00"
+ },
+ "manifest": {
+  "generated_at": "2026-12-22T15:37:19+09:00",
+  "mode": "nebius-token-factory",
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "model_configured": "nvidia/Nemotron-3.5-Super-VL",
+  "pipeline_version": "moveproof-0.1.0",
+  "prompt_version": "condition-ledger-v1",
+  "app_version": "0.1.0",
+  "files": [
+   {
+    "phase": "move_in",
+    "filename": "movein_demo.mp4",
+    "bytes": 4300619,
+    "sha256": "65baba7f237fc7b8faa2b212a9de3bcdd3d77fa8bcead76b956b213f9d823fb2",
+    "captured_date": "2026-03-15",
+    "frames": [
+     {
+      "index": 0,
+      "ts": 3.0,
+      "ts_label": "00:03.0",
+      "sha256": "2c4597fc0d92b0a4159eedc9501d556e539589dd19610f16e0db86917f041aa7"
+     },
+     {
+      "index": 1,
+      "ts": 9.0,
+      "ts_label": "00:09.0",
+      "sha256": "e804928a58b86c7d2863d500b1eaa971ca4ee50e972ecb2360d9c78117ca1df5"
+     },
+     {
+      "index": 2,
+      "ts": 15.0,
+      "ts_label": "00:15.0",
+      "sha256": "be7869739c390cc0cd600243fbbed99b06e2170e1674bdca388824660c5da7fa"
+     },
+     {
+      "index": 3,
+      "ts": 21.0,
+      "ts_label": "00:21.0",
+      "sha256": "7c9bd5c0af1caccbb8bdbde8eea91f7027c3cee38453c4512361ba581686bee3"
+     },
+     {
+      "index": 4,
+      "ts": 27.0,
+      "ts_label": "00:27.0",
+      "sha256": "7fbc0d03bb45f348dfffe84a5c7f57774f9b245a07d7f6a3429e5ecf97b0e8ae"
+     },
+     {
+      "index": 5,
+      "ts": 33.0,
+      "ts_label": "00:33.0",
+      "sha256": "542da134ad24742b3f0e7ba1916964d2cee3f55190981fc7d5508820c05f184a"
+     },
+     {
+      "index": 6,
+      "ts": 39.0,
+      "ts_label": "00:39.0",
+      "sha256": "9e6f82c39d85bc253b48335b28df9c650e3d7cb7099b558b1c64df5c94b6da7a"
+     },
+     {
+      "index": 7,
+      "ts": 45.0,
+      "ts_label": "00:45.0",
+      "sha256": "2993284bb5c8192f1b47563aca989908ae55714e7299b016fe5193f9374914f2"
+     },
+     {
+      "index": 8,
+      "ts": 51.0,
+      "ts_label": "00:51.0",
+      "sha256": "b49ecc8b03d6b21c94d3ff153208909f26fd5bff6e0dacbde5fb4beb6a2a7dc3"
+     },
+     {
+      "index": 9,
+      "ts": 57.0,
+      "ts_label": "00:57.0",
+      "sha256": "c12dc1931ac0703eaed30a1af8bba9c49e124dcc58930fd56ed0a1e249e6f081"
+     }
+    ]
+   },
+   {
+    "phase": "move_out",
+    "filename": "moveout_demo.mp4",
+    "bytes": 4461028,
+    "sha256": "0bf610800464d6208e9899a517d4e2590d06c05515d3f02b6dc00cef3e90bff1",
+    "captured_date": "2026-11-28",
+    "frames": [
+     {
+      "index": 0,
+      "ts": 3.0,
+      "ts_label": "00:03.0",
+      "sha256": "d67c80e5889d5e7114b07c5f7efcf0172d9aac8bdaa98a068c79aaed10139d60"
+     },
+     {
+      "index": 1,
+      "ts": 9.0,
+      "ts_label": "00:09.0",
+      "sha256": "fb19f047ee9875cef69b27cc2a0d0b35046bd00d29c48bdb535aa64d211c4da0"
+     },
+     {
+      "index": 2,
+      "ts": 15.0,
+      "ts_label": "00:15.0",
+      "sha256": "582ee059a9bce6b6dc395c5baf69a54b5a0fbbc409e0bc78eeb68cf3a9103bb5"
+     },
+     {
+      "index": 3,
+      "ts": 21.0,
+      "ts_label": "00:21.0",
+      "sha256": "6c0e7bc51d97218ff9e215b2e059a8ddcac8628d627d28053b2512358b6cf9a4"
+     },
+     {
+      "index": 4,
+      "ts": 27.0,
+      "ts_label": "00:27.0",
+      "sha256": "cbd1ef0cd11075ce7e1b1a5bdbe51b43d16d0dd450f3ddae49e74de4d21af500"
+     },
+     {
+      "index": 5,
+      "ts": 33.0,
+      "ts_label": "00:33.0",
+      "sha256": "664354f243ba445f96607297709e59ca512775a472d40ae5af64d8273c64d2d7"
+     },
+     {
+      "index": 6,
+      "ts": 39.0,
+      "ts_label": "00:39.0",
+      "sha256": "749d068b1d921b84083a3cc74472f99a17a8f7417ef7535ce885fcb734e1f8e4"
+     },
+     {
+      "index": 7,
+      "ts": 45.0,
+      "ts_label": "00:45.0",
+      "sha256": "b19134ed7cb133090ce04ed9e4ca1a0d202d5fb61258656ecc2113fc666d369d"
+     },
+     {
+      "index": 8,
+      "ts": 51.0,
+      "ts_label": "00:51.0",
+      "sha256": "ad57a4e41850fbcf2f841c656c8a8040284c092136cf4f694fa1f1a65a7a71ce"
+     },
+     {
+      "index": 9,
+      "ts": 57.0,
+      "ts_label": "00:57.0",
+      "sha256": "8d26697502755028b39b1725ce10b6ea8735482ca42e5f5d4e01e228bb05aa4c"
+     }
+    ]
+   }
+  ]
+ },
+ "trace": [
+  {
+   "step": "live_check",
+   "detail": "LIVE Nebius E2E run with default settings (10 frames batched 8+2 per walkthrough)",
+   "at": "2026-12-22T15:37:10+09:00"
+  },
+  {
+   "step": "frame_sampling",
+   "detail": "move_in: sampled 10 frames from movein_demo.mp4",
+   "at": "2026-12-22T15:37:10+09:00",
+   "phase": "move_in",
+   "frames": 10,
+   "duration_ms": 144
+  },
+  {
+   "step": "frame_sampling",
+   "detail": "move_out: sampled 10 frames from moveout_demo.mp4",
+   "at": "2026-12-22T15:37:10+09:00",
+   "phase": "move_out",
+   "frames": 10,
+   "duration_ms": 134
+  },
+  {
+   "step": "vision_analysis",
+   "detail": "move_in: 10 observations from nvidia/Nemotron-3.5-Super-VL",
+   "at": "2026-12-22T15:37:15+09:00",
+   "phase": "move_in",
+   "provider": "nebius-token-factory",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "usage": {
+    "completion_tokens": 827,
+    "prompt_tokens": 4572,
+    "total_tokens": 5399,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 0,
+     "created_cache_tokens": 0,
+     "multimodal_tokens": {
+      "image": 3380
+     }
+    }
+   },
+   "duration_ms": 4463
+  },
+  {
+   "step": "vision_analysis",
+   "detail": "move_out: 10 observations from nvidia/Nemotron-3.5-Super-VL",
+   "at": "2026-12-22T15:37:19+09:00",
+   "phase": "move_out",
+   "provider": "nebius-token-factory",
+   "model": "nvidia/Nemotron-3.5-Super-VL",
+   "usage": {
+    "completion_tokens": 829,
+    "prompt_tokens": 4576,
+    "total_tokens": 5405,
+    "completion_tokens_details": {
+     "accepted_prediction_tokens": null,
+     "audio_tokens": null,
+     "reasoning_tokens": 0,
+     "rejected_prediction_tokens": null
+    },
+    "prompt_tokens_details": {
+     "audio_tokens": null,
+     "cached_tokens": 0,
+     "created_cache_tokens": 0,
+     "multimodal_tokens": {
+      "image": 3380
+     }
+    }
+   },
+   "duration_ms": 4277
+  },
+  {
+   "step": "evidence_diff",
+   "detail": "10 findings: tenant_damage=1, aggravated=1, pre_existing=6, normal_wear=2",
+   "at": "2026-12-22T15:37:19+09:00"
+  },
+  {
+   "step": "rules_lookup",
+   "detail": "US-CA via bundled-kb",
+   "at": "2026-12-22T15:37:19+09:00",
+   "provider": "bundled-kb",
+   "duration_ms": 0,
+   "live_results": 0
+  },
+  {
+   "step": "claim_check",
+   "detail": "5 claims evaluated",
+   "at": "2026-12-22T15:37:19+09:00"
+  },
+  {
+   "step": "letter_generation",
+   "detail": "dispute letter built from findings and claim results",
+   "at": "2026-12-22T15:37:19+09:00"
+  }
+ ],
+ "analysis_mode": "nebius-token-factory",
+ "analyzed_at": "2026-12-22T15:37:19+09:00"
+}

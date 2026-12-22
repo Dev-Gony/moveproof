@@ -170,6 +170,9 @@ class NebiusClient:
             raise NebiusError(f"Nebius request failed: {exc}") from exc
 
     # -- condition ledger ----------------------------------------------------
+    # The Token Factory public endpoint accepts at most 8 images in one prompt.
+    MAX_IMAGES_PER_PROMPT = 8
+
     def analyze_frames(
         self,
         phase: str,
@@ -179,24 +182,97 @@ class NebiusClient:
         address: str = "",
         date_str: str = "",
     ) -> dict[str, Any]:
-        messages = prompts.build_messages(
-            phase, frames, [str(p) for p in frame_paths], image_part, address, date_str
-        )
-        result = self.chat(
-            messages,
-            response_format=prompts.LEDGER_RESPONSE_FORMAT,
-            max_tokens=3000,
-            temperature=0.1,
-        )
-        try:
-            obj = extract_json_object(result["content"])
-        except NebiusParseError as exc:
-            raise NebiusParseError(
-                f"model output was not a JSON condition ledger: {result['content'][:200]}"
-            ) from exc
-        valid = validate_ledger(obj, phase, len(frames))
-        result["ledger"] = valid
-        return result
+        paths = [str(p) for p in frame_paths]
+        if len(frames) != len(paths):
+            raise NebiusError("frames and frame_paths must have the same length")
+        size = self.MAX_IMAGES_PER_PROMPT
+        chunks = [
+            (start, frames[start : start + size], paths[start : start + size])
+            for start in range(0, len(frames), size)
+        ] or [(0, [], [])]
+
+        observations: list[dict] = []
+        usage: dict[str, Any] = {}
+        contents: list[str] = []
+        reasoning: list[str] = []
+        request_ids: list[str] = []
+        duration_ms = 0
+        structured_fallback = False
+        model = self.model
+        finish_reason = None
+
+        for start, chunk_frames, chunk_paths in chunks:
+            messages = prompts.build_messages(
+                phase, chunk_frames, chunk_paths, image_part, address, date_str, start
+            )
+            result = self.chat(
+                messages,
+                response_format=prompts.LEDGER_RESPONSE_FORMAT,
+                max_tokens=3000,
+                temperature=0.1,
+                # Nemotron 3.5 Super VL reasons by default and the reasoning tokens
+                # count against max_tokens, which can leave `content` empty. The
+                # ledger is a structured extraction task, so answer directly.
+                extra={"chat_template_kwargs": {"enable_thinking": False}},
+            )
+            try:
+                obj = extract_json_object(result["content"])
+            except NebiusParseError as exc:
+                raise NebiusParseError(
+                    f"model output was not a JSON condition ledger: {result['content'][:200]}"
+                ) from exc
+            valid = validate_ledger(obj, phase, len(chunk_frames))
+            observations.extend(valid["observations"])
+            _accumulate_usage(usage, result.get("usage") or {})
+            contents.append(result.get("content") or "")
+            reasoning.append(result.get("reasoning") or "")
+            if result.get("id"):
+                request_ids.append(str(result["id"]))
+            duration_ms += int(result.get("duration_ms") or 0)
+            structured_fallback = structured_fallback or bool(result.get("structured_fallback"))
+            model = result.get("model") or model
+            finish_reason = result.get("finish_reason")
+
+        # An item repeated across batches is one observation: keep the most confident.
+        deduped: dict[tuple[str, str], dict] = {}
+        for obs in observations:
+            key = (obs["area"].strip().lower(), obs["item"].strip().lower())
+            prev = deduped.get(key)
+            if prev is None or obs["confidence"] > prev["confidence"]:
+                deduped[key] = obs
+
+        return {
+            "content": "\n".join(c for c in contents if c),
+            "reasoning": "\n".join(r for r in reasoning if r),
+            "usage": usage,
+            "model": model,
+            "id": ",".join(request_ids) or None,
+            "finish_reason": finish_reason,
+            "duration_ms": duration_ms,
+            "structured_fallback": structured_fallback,
+            "request_url": f"{self.base_url}/chat/completions",
+            "batch_count": len(chunks),
+            "ledger": {
+                "phase": phase,
+                "frames_reviewed": len(frames),
+                "observations": list(deduped.values()),
+            },
+        }
+
+
+def _accumulate_usage(total: dict, part: dict) -> None:
+    """Add numeric usage fields (including nested token details) into total."""
+    for key, value in part.items():
+        if isinstance(value, dict):
+            sub = total.get(key)
+            if not isinstance(sub, dict):
+                sub = {}
+                total[key] = sub
+            _accumulate_usage(sub, value)
+        elif isinstance(value, (int, float)) and not isinstance(value, bool):
+            total[key] = total.get(key, 0) + value
+        elif key not in total:
+            total[key] = value
 
 
 def validate_ledger(obj: dict, phase: str, n_frames: int) -> dict:

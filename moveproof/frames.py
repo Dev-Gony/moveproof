@@ -10,7 +10,11 @@ import hashlib
 from pathlib import Path
 from typing import Any
 
-import cv2
+def _cv2():
+    """Import OpenCV on demand so pages that only view an existing case work without it."""
+    import cv2
+
+    return cv2
 
 
 def sha256_file(path: str | Path) -> str:
@@ -33,10 +37,12 @@ def _resize(img, max_width: int):
     if w <= max_width:
         return img
     scale = max_width / float(w)
+    cv2 = _cv2()
     return cv2.resize(img, (max_width, int(round(h * scale))), interpolation=cv2.INTER_AREA)
 
 
 def _write_jpeg(img, path: Path, quality: int = 85) -> tuple[int, int]:
+    cv2 = _cv2()
     ok = cv2.imwrite(str(path), img, [int(cv2.IMWRITE_JPEG_QUALITY), quality])
     if not ok:
         raise RuntimeError(f"could not write frame {path}")
@@ -59,6 +65,7 @@ def sample_video(
     src = Path(src)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    cv2 = _cv2()
     cap = cv2.VideoCapture(str(src))
     if not cap.isOpened():
         raise ValueError(f"cannot open video: {src.name}")
@@ -122,6 +129,7 @@ def import_photos(
     chosen = list(paths)[:max_frames]
     frames: list[dict[str, Any]] = []
     for i, p in enumerate(chosen):
+        cv2 = _cv2()
         img = cv2.imread(str(p))
         if img is None:
             continue

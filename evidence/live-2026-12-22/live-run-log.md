@@ -1,6 +1,6 @@
 # Live verification log — 2026-12-22 (KST)
 
-**Account:** `gwonyi190000@gmail.com` (Google sign-in, Nebius AI Cloud tenant `jade-silkworm-tenant-ugp`, Token Factory organization `MoveProof-wxc`, project `default-project`)
+**Account:** `g***@gmail.com` (Google sign-in, Nebius AI Cloud tenant `jade-silkworm-tenant-ugp`, Token Factory organization `MoveProof-wxc`, project `default-project`)
 **Model:** `nvidia/Nemotron-3.5-Super-VL` on Nebius Token Factory (`https://api.tokenfactory.nebius.com/v1`)
 **Zero-card rule:** obeyed. Both promo codes were applied through the promo-code billing path; no bank card was added (`Billing details → Payment details: No details yet`), $0 charged.
 
